@@ -1,0 +1,252 @@
+def FiveCenters.gram.{u_1} : {E : Type u_1} → [inst : NormedAddCommGroup E] → [InnerProductSpace ℝ E] → E → E → ℝ :=
+fun {E} [NormedAddCommGroup E] [InnerProductSpace ℝ E] v x => inner ℝ v x ^ 2
+def FiveCenters.mass.{u_1} : {E : Type u_1} → [NormedAddCommGroup E] → (ℕ → E) → ℕ → ℝ :=
+fun {E} [NormedAddCommGroup E] v m => ∑ i ∈ Finset.range m, ‖v i‖ ^ 2
+def FiveCenters.score.{u_1} : {E : Type u_1} →
+  [inst : NormedAddCommGroup E] → [InnerProductSpace ℝ E] → (ℕ → E) → (ℕ → E) → ℕ → ℝ :=
+fun {E} [NormedAddCommGroup E] [InnerProductSpace ℝ E] v z m => ∑ i ∈ Finset.range m, inner ℝ (v i) (z i)
+def FiveCenters.gramSum.{u_1} : {E : Type u_1} →
+  [inst : NormedAddCommGroup E] → [InnerProductSpace ℝ E] → (ℕ → E) → ℕ → E → ℝ :=
+fun {E} [NormedAddCommGroup E] [InnerProductSpace ℝ E] z m x => ∑ i ∈ Finset.range m, FiveCenters.gram (z i) x
+def FiveCenters.fits.{u_1} : {E : Type u_1} →
+  [inst : NormedAddCommGroup E] → [InnerProductSpace ℝ E] → (ℕ → E) → ℕ → (ℕ → E → ℝ) → (E → ℝ) → Prop :=
+fun {E} [NormedAddCommGroup E] [InnerProductSpace ℝ E] z m C L =>
+  ∀ j < m, ∀ (x : E), FiveCenters.gramSum z (j + 1) x ≤ C j x + L x
+def FiveCenters.advance.{u_1} : {E : Type u_1} →
+  [inst : NormedAddCommGroup E] → [InnerProductSpace ℝ E] → (ℕ → E) → (ℕ → E) → ℕ → ℝ → ℝ → ℕ → E :=
+fun {E} [NormedAddCommGroup E] [InnerProductSpace ℝ E] v z p c g j => if j < p then z j + (c * g) • v j else z j
+def FiveCenters.surcharge.{u_1} : {E : Type u_1} →
+  [inst : NormedAddCommGroup E] → [InnerProductSpace ℝ E] → (ℕ → E) → (ℕ → E) → ℕ → ℝ → ℝ → E → ℝ :=
+fun {E} [NormedAddCommGroup E] [InnerProductSpace ℝ E] v z p c g x =>
+  (c ^ 2 + c) * g ^ 2 * FiveCenters.gramSum v p x + c * FiveCenters.gramSum z p x
+def FiveCenters.charge.{u_1, u_2} : {E : Type u_1} → {ι : Type u_2} → [Fintype ι] → (ι → E) → (E → ℝ) → ℝ :=
+fun {E} {ι} [Fintype ι] e L => ∑ i, L (e i)
+def FiveCenters.complete.{u_1} : {E : Type u_1} → [inst : NormedAddCommGroup E] → [InnerProductSpace ℝ E] → E → E → E :=
+fun {E} [NormedAddCommGroup E] [InnerProductSpace ℝ E] d n => d + √(1 - ‖d‖ ^ 2) • n
+def FiveCenters.angleSign : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ :=
+fun s c H D F => (2 + s ^ 2) * H ^ 2 + c ^ 2 * (2 * H * F - 3 * D ^ 2)
+def FiveCenters.obstacle : ℝ → ℝ → ℝ → ℝ :=
+fun L B x => (L + 1) * x - x ^ 2 - B
+def FiveCenters.bern : ℕ → (ℕ → ℝ) → ℝ → ℝ :=
+fun n b t => ∑ i ∈ Finset.range (n + 1), b i * ↑(n.choose i) * t ^ i * (1 - t) ^ (n - i)
+def FiveCenters.lowTerms : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ :=
+fun l a b c d q => l + (l - 1) * a * q + (l - 2) * b * q ^ 2 + (l - 3) * c * q ^ 3 + (l - 4) * d * q ^ 4
+def FiveCenters.geoPoly : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ :=
+fun l a b c d q =>
+  have B₁ := (l - 1) * a;
+  have B₂ := (l - 2) * b;
+  have B₃ := (l - 3) * c;
+  have B₄ := (l - 4) * d;
+  2 * a * B₁ - B₂ - a ^ 2 * l + (2 * a * B₂ - B₃ - a ^ 2 * B₁) * q + (2 * a * B₃ - B₄ - a ^ 2 * B₂) * q ^ 2 +
+      (2 * a * B₄ - a ^ 2 * B₃) * q ^ 3 -
+    a ^ 2 * B₄ * q ^ 4
+def FiveCenters.partialA : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ :=
+fun a b c d q => 1 + a * q + b * q ^ 2 + c * q ^ 3 + d * q ^ 4
+def FiveCenters.enclosed : ℝ → ℝ → ℝ → ℕ → (ℝ → ℝ) → Prop :=
+fun L R c n f => ∃ b, (∀ i ≤ n, c ≤ b i) ∧ ∀ q ∈ Set.Icc L R, FiveCenters.bern n b ((q - L) / (R - L)) ≤ f q
+FiveCenters.gram_nonneg.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (v x : E) :
+  0 ≤ FiveCenters.gram v x
+FiveCenters.gram_scale.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (v x : E) (a : ℝ) :
+  FiveCenters.gram (a • v) x = a ^ 2 * FiveCenters.gram v x
+FiveCenters.prefix_step.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (z : ℕ → E) (m : ℕ)
+  (x : E) : FiveCenters.gramSum z (m + 1) x = FiveCenters.gramSum z m x + FiveCenters.gram (z m) x
+FiveCenters.pair_scale.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (v z : E) (a : ℝ) :
+  inner ℝ (a • v) (a • z) = a ^ 2 * inner ℝ v z
+FiveCenters.split_gram.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (v x : E) {a b : ℝ}
+  (h : a ^ 2 + b ^ 2 = 1) : FiveCenters.gram (a • v) x + FiveCenters.gram (b • v) x = FiveCenters.gram v x
+FiveCenters.split_value.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (v z : E) {a b : ℝ}
+  (h : a ^ 2 + b ^ 2 = 1) : inner ℝ (a • v) (a • z) + inner ℝ (b • v) (b • z) = inner ℝ v z
+FiveCenters.split_first.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (z x : E) {a b s u : ℝ}
+  (h : a ^ 2 + b ^ 2 = 1) (h0 : s + FiveCenters.gram z x ≤ u) : s + FiveCenters.gram (a • z) x ≤ u
+FiveCenters.projection_price.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (z x : E) {a b : ℝ}
+  (h : 0 < b) : 2 * a * inner ℝ z x ≤ b * ‖z‖ ^ 2 + a ^ 2 / b * ‖x‖ ^ 2
+FiveCenters.expected_gain {j a u g : ℝ} (hu : 0 < u) (ha : 0 < a) (hj : j = a * (a + u * g) - a ^ 2 / 2) :
+  (j - a ^ 2 / 2) / (a * u) = g
+FiveCenters.assign_mean (n : ℕ) (x : ℕ → ℝ) (a m : ℝ) (hm : ∑ i ∈ Finset.range n, x i = ↑n * m) :
+  ∑ i ∈ Finset.range n, (2 * x i * a - a ^ 2) = ↑n * (m ^ 2 - (a - m) ^ 2)
+FiveCenters.localization {X A Y B u a δ : ℝ} (hu : 0 < u) (ha : 0 < a) (h : A ≤ B) (he : X - A - (Y - B) ≤ δ * u) :
+  (X - B) / (a * u) ≤ (Y - B) / (a * u) + δ / a
+FiveCenters.face_gain {p q k : ℝ} (hk : 1 < k) (h : (k - 1) * q = k * p - 1) : q = (p - 1 / k) / (1 - 1 / k)
+FiveCenters.winner_strip {m f t e : ℝ} (ht : 0 < t) (h : m * t ^ 2 ≤ e ^ 2) : m + f ≤ f + (e / t) ^ 2
+FiveCenters.radius_bounds {r a h : ℝ} (hr : 0 < r) (hh : 0 ≤ a) (he : r * h = a ^ 2) : √r * √h = a
+FiveCenters.positive_curve {h B : ℝ} (hh : 0 ≤ h) (hb : 0 < B) : 2 * √h ≤ h * B + 1 / B
+FiveCenters.pin_pressure {f f₀ r l cost W V err β : ℝ} (hβ : 0 < β) (eq : f = f₀) (pin : f - r * l ≤ β * W - cost)
+  (radial : β * V - cost - err ≤ f₀ - r * l) : V - err / β ≤ W
+FiveCenters.diagonal_normalization {s r x cost scale : ℝ} (hs : s ^ 2 = r) (h : x ≤ cost + scale / 2) (h0 : 0 ≤ s) :
+  s * x ≤ s * cost + s * scale / 2 ∧ s * (s * scale) = r * scale
+FiveCenters.pressure_limit {P W : ℝ} (h : ∀ (ε : ℝ), 0 < ε → P - ε ≤ W) : P ≤ W
+FiveCenters.orbit_trace {k r diagonal off : ℝ} (hr : 0 < r) (hk : k = r + 1) (hz : diagonal + r * off = 0)
+  (ht : k * diagonal = r) : diagonal - off = 1
+FiveCenters.linear_increment.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (x v : E)
+  {a c prev next : ℝ} (gain : prev + c ^ 2 * FiveCenters.gram (a • v) x ≤ next) {s : ℝ} (old : s ≤ prev) :
+  s + FiveCenters.gram ((c * a) • v) x ≤ next
+FiveCenters.improved_last.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (v z : E) {t a b c : ℝ}
+  (ha : 1 - a = t * b) (hb : 0 < b) (small : t * inner ℝ v z < a * c * ‖v‖ ^ 2) :
+  inner ℝ v z < inner ℝ (a • v) z + inner ℝ (b • v) ((c * a) • v)
+FiveCenters.half_angle {t : ℝ} (ht : 0 < t) (hu : t ≤ 1 / 2) :
+  have a := (1 - t ^ 2) / (1 + t ^ 2);
+  have b := 2 * t / (1 + t ^ 2);
+  a ^ 2 + b ^ 2 = 1 ∧ 1 - a = t * b ∧ 0 < b ∧ 1 / 2 ≤ a
+FiveCenters.last_parameter {z d : ℝ} (hd : 0 < d) : ∃ t, 0 < t ∧ t ≤ 1 / 2 ∧ t * z < d / 2
+FiveCenters.split_gain.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (v z : E) (hv : v ≠ 0)
+  {c : ℝ} (hc : 0 < c) : ∃ a b, a ^ 2 + b ^ 2 = 1 ∧ inner ℝ v z < inner ℝ (a • v) z + inner ℝ (b • v) ((c * a) • v)
+FiveCenters.gram_extra.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (v z x : E) {c g : ℝ}
+  (hc : 0 ≤ c) :
+  FiveCenters.gram (z + (c * g) • v) x ≤
+    FiveCenters.gram z x + ((c ^ 2 + c) * g ^ 2 * FiveCenters.gram v x + c * FiveCenters.gram z x)
+FiveCenters.surcharge_nonneg.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (v z : ℕ → E) (p : ℕ)
+  {c g : ℝ} (hc : 0 ≤ c) (x : E) : 0 ≤ FiveCenters.surcharge v z p c g x
+FiveCenters.advance_bound.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (v z : ℕ → E) (p m : ℕ)
+  {c g : ℝ} (hc : 0 ≤ c) (x : E) :
+  FiveCenters.gramSum (FiveCenters.advance v z p c g) m x ≤
+    FiveCenters.gramSum z m x + FiveCenters.surcharge v z p c g x
+FiveCenters.advance_fits.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {m : ℕ} {C : ℕ → E → ℝ}
+  {L : E → ℝ} (v : ℕ → E) {z : ℕ → E} (old : FiveCenters.fits z m C L) (p : ℕ) {c g : ℝ} (hc : 0 ≤ c) :
+  FiveCenters.fits (FiveCenters.advance v z p c g) m C fun x => L x + FiveCenters.surcharge v z p c g x
+FiveCenters.advance_score.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (v z : ℕ → E) (p m : ℕ)
+  (c g : ℝ) :
+  FiveCenters.score v (FiveCenters.advance v z p c g) m = FiveCenters.score v z m + c * g * FiveCenters.mass v (min m p)
+FiveCenters.charge_gram.{u_1, u_2} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {ι : Type u_2}
+  [Fintype ι] (e : ι → E) (parseval : ∀ (v : E), ∑ i, FiveCenters.gram v (e i) = ‖v‖ ^ 2) (z : ℕ → E) (p : ℕ) :
+  FiveCenters.charge e (FiveCenters.gramSum z p) = FiveCenters.mass z p
+FiveCenters.charge_extra.{u_1, u_2} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {ι : Type u_2}
+  [Fintype ι] (e : ι → E) (hp : ∀ (v : E), ∑ i, FiveCenters.gram v (e i) = ‖v‖ ^ 2) (v z : ℕ → E) (p : ℕ) (c g : ℝ)
+  (L : E → ℝ) :
+  (FiveCenters.charge e fun x => L x + FiveCenters.surcharge v z p c g x) =
+    FiveCenters.charge e L + ((c ^ 2 + c) * g ^ 2 * FiveCenters.mass v p + c * FiveCenters.mass z p)
+FiveCenters.deficit {s M A L c g t z : ℝ} (ha : 0 < A) (hc : 0 < c) (hs : 2 * A * (1 + c) * g = 1)
+  (hz : z ≤ g ^ 2 * t + L) (hp : s + c * g * t ≤ M + A * (L + ((c ^ 2 + c) * g ^ 2 * t + c * z))) :
+  s ≤ M - A * c ^ 2 * g ^ 2 * t + A * (1 + c) * L
+FiveCenters.uniform_gap.{u_1, u_2} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {ι : Type u_2}
+  [Fintype ι] (e : ι → E) (parseval : ∀ (v : E), ∑ i, FiveCenters.gram v (e i) = ‖v‖ ^ 2) (v z : ℕ → E) (p m : ℕ)
+  (hpm : p ≤ m) (C : ℕ → E → ℝ) (L : E → ℝ) (old : FiveCenters.fits z m C L) {M A c g : ℝ} (ha : 0 < A) (hc : 0 < c)
+  (hs : 2 * A * (1 + c) * g = 1) (hz : FiveCenters.mass z p ≤ g ^ 2 * FiveCenters.mass v p + FiveCenters.charge e L)
+  (hL : ∀ (x : E), 0 ≤ L x)
+  (compare :
+    ∀ (y : ℕ → E) (B : E → ℝ),
+      (∀ (x : E), 0 ≤ B x) → FiveCenters.fits y m C B → FiveCenters.score v y m ≤ M + A * FiveCenters.charge e B) :
+  FiveCenters.score v z m ≤ M - A * c ^ 2 * g ^ 2 * FiveCenters.mass v p + A * (1 + c) * FiveCenters.charge e L
+FiveCenters.choose_boost {A g : ℝ} (ha : 0 < A) (hg : 0 < g) (hs : 2 * A * g < 1) : ∃ c, 0 < c ∧ 2 * A * (1 + c) * g = 1
+FiveCenters.survives_errors {A c g t L s M u : ℝ} (hb : s ≤ M - A * c ^ 2 * g ^ 2 * t + A * (1 + c) * L)
+  (he : A * (1 + c) * L + u < A * c ^ 2 * g ^ 2 * t / 2) : s + u < M - A * c ^ 2 * g ^ 2 * t / 2
+FiveCenters.inverse_test {x : ℝ} (h : x ^ 2 ≤ x) : 0 ≤ x ∧ x ≤ 1
+FiveCenters.kernel_test.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (x z : E)
+  (h : FiveCenters.gram z x ≤ 0) : inner ℝ z x = 0
+FiveCenters.complete_unit.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (d n : E)
+  (hh : inner ℝ d n = 0) (hn : ‖n‖ = 1) (hd : ‖d‖ ^ 2 ≤ 1) : ‖FiveCenters.complete d n‖ ^ 2 = 1
+FiveCenters.complete_pair.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (d n w : E)
+  (hw : inner ℝ n w = 0) : inner ℝ (FiveCenters.complete d n) w = inner ℝ d w
+FiveCenters.remove_old.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (v y w : E) (h : ‖v‖ = 1) :
+  inner ℝ (y - inner ℝ v y • v) (w - inner ℝ v w • v) = inner ℝ y w - inner ℝ v y * inner ℝ v w
+FiveCenters.remove_old_orthogonal.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (v y : E)
+  (h : ‖v‖ = 1) : inner ℝ v (y - inner ℝ v y • v) = 0
+FiveCenters.one_more_prediction.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (a b : E)
+  (h : inner ℝ a b = 0) : ‖a‖ ^ 2 ≤ ‖a + b‖ ^ 2
+FiveCenters.block_constraint {C c old : ℝ} (hc : old + c ≤ C) {used : ℝ} (hu : used ≤ c) : old + used ≤ C
+FiveCenters.block_score {d k r : ℝ} (hr : 0 < r) (hd : 0 ≤ d) (hk : 0 ≤ k) : r * (√d * √(k / r)) = √r * √(d * k)
+FiveCenters.filter_product.{u_1} {ι : Type u_1} (A : Finset ι) (p : ι → ℝ) {t : ℝ} (ht : 0 ≤ t)
+  (h : ∀ (i : ι), 0 ≤ p i ∧ p i ≤ t) : ∏ i ∈ A, p i ≤ t ^ A.card
+FiveCenters.degree_trace.{u_1, u_2} {ι : Type u_1} [Fintype ι] {κ : Type u_2} [Fintype κ] (w b : ι → κ → ℝ) (p : ι → ℝ)
+  {t c r : ℝ} (j : ℕ) (hr : 0 < r) (hp : ∀ (i : ι), 0 ≤ p i) (hw : ∀ (i : ι) (a : κ), 0 ≤ w i a)
+  (hm : ∀ (i : ι), ∑ a, w i a = c / r) (hb : ∀ (i : ι) (a : κ), b i a ≤ t ^ j) (hs : ∑ i, p i = t) :
+  ∑ i, ∑ a, w i a * p i * b i a ≤ c * t ^ (j + 1) / r
+FiveCenters.sum_trace {W B : ℕ → ℝ} {C K r : ℝ} (hW : HasSum W C) (hB : HasSum B K) (hb : ∀ (j : ℕ), W j ≤ B j / r) :
+  C ≤ K / r
+FiveCenters.gain_parameter {r a P d : ℝ} (hr : 0 < r) (ha : 0 < a) (hd : d = √r * P / 2) (ht : P < 1 / √(a ^ 2 / r)) :
+  2 * d * (a / r) < 1
+FiveCenters.tail_cost {h x y : ℝ} (hy : 0 < y) (hxy : y < x) (hh : 1 < h * y ^ 2) : h * y + 1 / y < h * x + 1 / x
+FiveCenters.derivative_order {B h m q : ℝ} (hb : 0 < B) (hp : B ≤ 1 - m * q) (hh : h * (1 - m * q) ^ 2 < 1)
+  (hz : 0 ≤ h) : h < 1 / B ^ 2
+FiveCenters.slope_sign {d h : ℝ} (hd : 0 < d) (he : h = 2 * d) : 0 < h
+FiveCenters.curve_contact {x y b : ℝ} (hb : 0 < b) (h : ∀ (t : ℝ), -b ≤ t → 0 ≤ t * x) (hy : 0 ≤ y) : x = 0 ∧ x - y ≤ 0
+FiveCenters.endpoint_affine {m p : ℝ} (hp : ∀ (s : ℝ), 0 ≤ s → s < 1 → p ≤ 1 - m * s) (h1 : 1 - m < p) : False
+FiveCenters.tilt_sum.{u_1} {ι : Type u_1} [Fintype ι] (p f g : ι → ℝ) (hp : ∀ (i : ι), 0 ≤ p i)
+  (h : ∀ (i j : ι), 0 ≤ (f i - f j) * (g i - g j)) :
+  (∑ i, p i * f i) * ∑ i, p i * g i ≤ (∑ i, p i) * ∑ i, p i * (f i * g i)
+FiveCenters.ratio_step {R R' M W : ℝ} (hw : 0 < W) (cov : R * W ≤ M) (h : R' * W = M) : R ≤ R'
+FiveCenters.ratio_propagate (R : ℕ → ℝ) (h : 1426 / 1000 < R 18) (step : ∀ (k : ℕ), 18 ≤ k → R k ≤ R (k + 1)) {k : ℕ}
+  (hk : 18 ≤ k) : 1426 / 1000 < R k
+FiveCenters.tensor_norm {k : ℝ} (hk : 0 < k) :
+  k * ((k - 1) / k) ^ 3 + k * (k - 1) * (-1 / k) ^ 3 = (k - 1) * (k - 2) / k
+FiveCenters.moment_ratio {k p q b r : ℝ} (hp : 0 < p) (hb : 0 < b) (h1 : b = k * (k - 1) * p)
+  (h2 : 2 * r * b = k * (k - 1) * (k - 2) * q) : r = (k - 2) * q / (2 * p)
+FiveCenters.third_coefficient {k b r χ γ N h : ℝ} (hk : 2 < k) (hb : 0 < b) (hg : γ = (k - 1) / k)
+  (hn : N = (k - 1) * (k - 2) / k) (hh : h = k * b ^ 2 / (k - 1) ^ 2) (ht : 6 * χ * γ * N = (r * b) ^ 2) :
+  3 * χ / h = k * r ^ 2 / (2 * (k - 2))
+FiveCenters.angle_identity {s c a H D F u v w : ℝ} (hu : c * u = a * H) (hv : c ^ 3 * v = a * (c * D + s * H))
+  (hw : c ^ 5 * w = a * (c ^ 2 * F + 3 * s * c * D + (1 + 2 * s ^ 2) * H)) :
+  c ^ 6 * (2 * u * w - 3 * v ^ 2) = a ^ 2 * FiveCenters.angleSign s c H D F
+FiveCenters.angle_positive {c a h u v y : ℝ} (ha : 0 < a) (hy : 0 < y)
+  (he : c ^ 6 * (2 * h * v - 3 * u ^ 2) = a ^ 2 * y) : 3 * u ^ 2 < 2 * h * v
+FiveCenters.reciprocal_test {h u v : ℝ} (hv : h * v ≥ 2 * u ^ 2) : 3 * u ^ 2 ≤ 2 * h * v
+FiveCenters.chain_multiplier {T s c : ℝ} (ht : T ^ 2 = 4 - s ^ 2) (hc : c ^ 2 + s ^ 2 = 1) (hp : 0 < T) :
+  -2 * s / T + 2 * s * c ^ 2 / T ^ 3 = -6 * s / T ^ 3
+FiveCenters.chain_second {T s c : ℝ} (ht : T ^ 2 = 4 - s ^ 2) (hp : 0 < T) :
+  -6 * c / T ^ 3 - 18 * s ^ 2 * c / T ^ 5 = -6 * c * (4 + 2 * s ^ 2) / T ^ 5
+FiveCenters.enclose_increment {A B a b t d l u : ℝ} (hl : l ≤ A) (hu : A ≤ u) (hd : a ≤ d) (he : d ≤ b) (ht : 0 ≤ t)
+  (hv : B = A + t * d) : l + t * a ≤ B ∧ B ≤ u + t * b
+FiveCenters.chord_obstacle {L B x a b : ℝ} (ha : a ≤ x) (hb : x ≤ b) (pa : 0 < FiveCenters.obstacle L B a)
+  (pb : 0 < FiveCenters.obstacle L B b) : 0 < FiveCenters.obstacle L B x
+FiveCenters.first_zero {u v A D : ℝ} (hv : 0 < v) (hu : 0 < u) (hA : A * v = 1) (hD : (A + D) * u ≤ u / v ^ 2) :
+  D ≤ A * (A - 1)
+FiveCenters.no_contact {L B A D lo hi : ℝ} (ha : lo ≤ A) (hb : A ≤ hi) (pa : 0 < FiveCenters.obstacle L B lo)
+  (pb : 0 < FiveCenters.obstacle L B hi) (ht : L * A - B ≤ D) (hs : D ≤ A * (A - 1)) : False
+FiveCenters.obstacle_tail {L B A D : ℝ} (n : ℕ) (a : ℕ → ℝ) (ha : ∀ (i : ℕ), 0 ≤ a i)
+  (h : D - (L * A - B) = ∑ i ∈ Finset.range n, ↑i * a i) : L * A - B ≤ D
+FiveCenters.tangent_bound {h m α : ℝ} (hm : m < 1) (ha : α ≤ m) (ht : h / (1 - m) ≤ 1) : h + α ≤ 1
+FiveCenters.initial_comparison {m α q : ℝ} (ha : α ≤ m) (hq : 0 ≤ q) (hu : 0 < 1 - m * q) :
+  0 < 1 - α * q ∧ 1 / (1 - α * q) ≤ 1 / (1 - m * q)
+FiveCenters.large_obstruction {h α : ℝ} (he : h + α ≤ 1) (hd : 1021 / 1000 < h + α) : False
+FiveCenters.ratio_obstruction {h α k R : ℝ} (hh : 0 ≤ h) (hk : 18 ≤ k) (hr : 1426 / 1000 < R)
+  (he : 2 * (k - 2) * α = k * R ^ 2) : 1 < h + α
+FiveCenters.initial_defect {α a₂ q : ℝ} (ha : a₂ < α ^ 2) (hq : 0 < q) :
+  1 + 2 * α * q + 3 * a₂ * q ^ 2 < 1 + 2 * α * q + 3 * α ^ 2 * q ^ 2
+FiveCenters.low_terms_sum {w : ℕ → ℝ} {A D : ℝ} (l : ℕ) (hw : ∀ (i : ℕ), 0 ≤ w i) (hA : HasSum w A)
+  (hD : HasSum (fun i => ↑i * w i) D) : ↑l * A - ∑ i ∈ Finset.range l, (↑l - ↑i) * w i ≤ D
+FiveCenters.series_obstruction {w : ℕ → ℝ} {A D lo hi : ℝ} (l : ℕ) (hw : ∀ (i : ℕ), 0 ≤ w i) (hA : HasSum w A)
+  (hD : HasSum (fun i => ↑i * w i) D) (ha : lo ≤ A) (hb : A ≤ hi)
+  (pa : 0 < FiveCenters.obstacle (↑l) (∑ i ∈ Finset.range l, (↑l - ↑i) * w i) lo)
+  (pb : 0 < FiveCenters.obstacle (↑l) (∑ i ∈ Finset.range l, (↑l - ↑i) * w i) hi) (hs : D ≤ A * (A - 1)) : False
+FiveCenters.endpoint_upper {a : ℕ → ℝ} {q A top : ℝ} (ha : ∀ (j : ℕ), 0 ≤ a j) (hq : 0 ≤ q) (hu : q ≤ 1)
+  (he : HasSum (fun i => a i * q ^ i) A) (ht : HasSum a top) : A ≤ top
+FiveCenters.bern_lower (n : ℕ) (b : ℕ → ℝ) {t c : ℝ} (ht : 0 ≤ t) (hu : t ≤ 1) (hb : ∀ i ≤ n, c ≤ b i) :
+  c ≤ FiveCenters.bern n b t
+FiveCenters.cell_positive {L R q c y : ℝ} (n : ℕ) (b : ℕ → ℝ) (hc : 0 < c) (h : L < R) (hl : L ≤ q) (hr : q ≤ R)
+  (hb : ∀ i ≤ n, c ≤ b i) (he : y = FiveCenters.bern n b ((q - L) / (R - L))) : 0 < y
+FiveCenters.clear_geometric (l a b c d q : ℝ) (hd : 0 < 1 - a * q) :
+  (1 - a * q) ^ 2 * FiveCenters.obstacle l (FiveCenters.lowTerms l a b c d q) (1 / (1 - a * q)) =
+    q ^ 2 * FiveCenters.geoPoly l a b c d q
+FiveCenters.geometric_test {l a b c d q : ℝ} (hq : 0 < q) (hd : 0 < 1 - a * q)
+  (hp : 0 < FiveCenters.geoPoly l a b c d q) :
+  0 < FiveCenters.obstacle l (FiveCenters.lowTerms l a b c d q) (1 / (1 - a * q))
+FiveCenters.alternative_test (a b c d q : ℝ) :
+  FiveCenters.obstacle 4 (FiveCenters.lowTerms 4 a b c d q) (FiveCenters.partialA a b c d q) =
+    1 + 2 * a * q + 3 * b * q ^ 2 + 4 * c * q ^ 3 + 5 * d * q ^ 4 - FiveCenters.partialA a b c d q ^ 2
+FiveCenters.top_test {l B B₁ x : ℝ} (hm : B ≤ B₁) (hp : 0 < FiveCenters.obstacle l B₁ x) :
+  0 < FiveCenters.obstacle l B x
+FiveCenters.positive_on_cell {L R c q : ℝ} {n : ℕ} {f : ℝ → ℝ} (hc : 0 < c) (hr : L < R) (hq : q ∈ Set.Icc L R)
+  (h : FiveCenters.enclosed L R c n f) : 0 < f q
+FiveCenters.geometric_cell {l a b c d q R : ℝ} {n : ℕ} (hq : 0 < q) (hR : q ≤ R) (hd : 0 < 1 - a * q)
+  (h : FiveCenters.enclosed 0 R (5 / 1000) n (FiveCenters.geoPoly l a b c d)) :
+  0 < FiveCenters.obstacle l (FiveCenters.lowTerms l a b c d q) (1 / (1 - a * q))
+FiveCenters.alternative_cell {a b c d q : ℝ} (hq : 9 / 10 ≤ q) (hu : q ≤ 1)
+  (h :
+    FiveCenters.enclosed (9 / 10) 1 (59 / 1000) 8 fun t =>
+      1 + 2 * a * t + 3 * b * t ^ 2 + 4 * c * t ^ 3 + 5 * d * t ^ 4 - FiveCenters.partialA a b c d t ^ 2) :
+  0 < FiveCenters.obstacle 4 (FiveCenters.lowTerms 4 a b c d q) (FiveCenters.partialA a b c d q)
+FiveCenters.top_cell {l a b c d q x : ℝ} (hl : 4 ≤ l) (ha : 0 ≤ a) (hb : 0 ≤ b) (hc : 0 ≤ c) (hd : 0 ≤ d) (hq : 0 ≤ q)
+  (hu : q ≤ 1) (top : 15 / 1000 ≤ FiveCenters.obstacle l (FiveCenters.lowTerms l a b c d 1) x) :
+  0 < FiveCenters.obstacle l (FiveCenters.lowTerms l a b c d q) x
+FiveCenters.first_contact_impossible {l : ℕ} {q a b c d A D x : ℝ} {w : ℕ → ℝ} (hw : ∀ (i : ℕ), 0 ≤ w i)
+  (hA : HasSum w A) (hD : HasSum (fun i => ↑i * w i) D)
+  (hB : ∑ i ∈ Finset.range l, (↑l - ↑i) * w i = FiveCenters.lowTerms (↑l) a b c d q) (hl : 4 ≤ ↑l) (ha : 0 ≤ a)
+  (hb : 0 ≤ b) (hc : 0 ≤ c) (hd : 0 ≤ d) (hq : 0 < q) (hu : q ≤ 1) (hx : A ≤ x)
+  (top : 15 / 1000 ≤ FiveCenters.obstacle (↑l) (FiveCenters.lowTerms (↑l) a b c d 1) x) (hden : 0 < 1 - a * q)
+  (hge : 1 / (1 - a * q) ≤ A) (halt : FiveCenters.partialA a b c d q ≤ A)
+  (cells :
+    (∃ n, FiveCenters.enclosed 0 1 (5 / 1000) n (FiveCenters.geoPoly (↑l) a b c d)) ∨
+      l = 4 ∧
+        FiveCenters.enclosed 0 (9 / 10) (5 / 1000) 3 (FiveCenters.geoPoly 4 a b c d) ∧
+          FiveCenters.enclosed (9 / 10) 1 (59 / 1000) 8 fun t =>
+            1 + 2 * a * t + 3 * b * t ^ 2 + 4 * c * t ^ 3 + 5 * d * t ^ 4 - FiveCenters.partialA a b c d t ^ 2)
+  (hs : D ≤ A * (A - 1)) : False

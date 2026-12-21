@@ -1,0 +1,175 @@
+MODULE FiveBase 14
+CHECK FiveBase proof FiveCenters.gram_nonneg | propext Classical.choice Quot.sound
+CHECK FiveBase proof FiveCenters.prefix_step | propext Classical.choice Quot.sound
+CHECK FiveBase proof FiveCenters.split_gram | propext Classical.choice Quot.sound
+CHECK FiveBase proof FiveCenters.split_first | propext Classical.choice Quot.sound
+CHECK FiveBase proof FiveCenters.projection_price | propext Classical.choice Quot.sound
+CHECK FiveBase other FiveCenters.score | propext Classical.choice Quot.sound
+CHECK FiveBase other FiveCenters.mass | propext Classical.choice Quot.sound
+CHECK FiveBase proof FiveCenters.split_value | propext Classical.choice Quot.sound
+CHECK FiveBase other FiveCenters.gramSum | propext Classical.choice Quot.sound
+CHECK FiveBase proof FiveCenters.pair_scale | propext Classical.choice Quot.sound
+CHECK FiveBase proof FiveCenters.gram.eq_1 | propext Classical.choice Quot.sound
+CHECK FiveBase other FiveCenters.gram | propext Classical.choice Quot.sound
+CHECK FiveBase other FiveCenters.fits | propext Classical.choice Quot.sound
+CHECK FiveBase proof FiveCenters.gram_scale | propext Classical.choice Quot.sound
+MODULE FiveGeometry 9
+CHECK FiveGeometry proof FiveCenters.localization | propext Classical.choice Quot.sound
+CHECK FiveGeometry proof FiveCenters.assign_mean._simp_1_1 | propext Quot.sound
+CHECK FiveGeometry proof FiveCenters.assign_mean | propext Classical.choice Quot.sound
+CHECK FiveGeometry proof FiveCenters.expected_gain | propext Classical.choice Quot.sound
+CHECK FiveGeometry proof FiveCenters.face_gain | propext Classical.choice Quot.sound
+CHECK FiveGeometry proof FiveCenters.assign_mean._simp_1_2 | propext Quot.sound
+CHECK FiveGeometry proof FiveCenters.positive_curve | propext Classical.choice Quot.sound
+CHECK FiveGeometry proof FiveCenters.radius_bounds | propext Classical.choice Quot.sound
+CHECK FiveGeometry proof FiveCenters.winner_strip | propext Classical.choice Quot.sound
+MODULE FivePressure 4
+CHECK FivePressure proof FiveCenters.pressure_limit | propext Classical.choice Quot.sound
+CHECK FivePressure proof FiveCenters.diagonal_normalization | propext Classical.choice Quot.sound
+CHECK FivePressure proof FiveCenters.orbit_trace | propext Classical.choice Quot.sound
+CHECK FivePressure proof FiveCenters.pin_pressure | propext Classical.choice Quot.sound
+MODULE FiveSplit 5
+CHECK FiveSplit proof FiveCenters.last_parameter | propext Classical.choice Quot.sound
+CHECK FiveSplit proof FiveCenters.improved_last | propext Classical.choice Quot.sound
+CHECK FiveSplit proof FiveCenters.split_gain | propext Classical.choice Quot.sound
+CHECK FiveSplit proof FiveCenters.half_angle | propext Classical.choice Quot.sound
+CHECK FiveSplit proof FiveCenters.linear_increment | propext Classical.choice Quot.sound
+MODULE FiveBoost 12
+CHECK FiveBoost proof FiveCenters.surcharge.eq_1 | propext Classical.choice Quot.sound
+CHECK FiveBoost other FiveCenters.surcharge | propext Classical.choice Quot.sound
+CHECK FiveBoost proof FiveCenters.gram_extra | propext Classical.choice Quot.sound
+CHECK FiveBoost proof FiveCenters.advance_fits | propext Classical.choice Quot.sound
+CHECK FiveBoost proof FiveCenters.score.eq_1 | propext Classical.choice Quot.sound
+CHECK FiveBoost proof FiveCenters.surcharge_nonneg | propext Classical.choice Quot.sound
+CHECK FiveBoost other FiveCenters.advance | propext Classical.choice Quot.sound
+CHECK FiveBoost proof FiveCenters.advance_score | propext Classical.choice Quot.sound
+CHECK FiveBoost proof FiveCenters.advance_bound | propext Classical.choice Quot.sound
+CHECK FiveBoost proof FiveCenters.gramSum.eq_1 | propext Classical.choice Quot.sound
+CHECK FiveBoost proof FiveCenters.advance.eq_1 | propext Classical.choice Quot.sound
+CHECK FiveBoost proof FiveCenters.mass.eq_1 | propext Classical.choice Quot.sound
+MODULE FiveGap 8
+CHECK FiveGap proof FiveCenters.choose_boost | propext Classical.choice Quot.sound
+CHECK FiveGap proof FiveCenters.survives_errors | propext Classical.choice Quot.sound
+CHECK FiveGap proof FiveCenters.deficit | propext Classical.choice Quot.sound
+CHECK FiveGap proof FiveCenters.charge_extra._simp_1_1 | propext Quot.sound
+CHECK FiveGap other FiveCenters.charge | propext Classical.choice Quot.sound
+CHECK FiveGap proof FiveCenters.charge_extra | propext Classical.choice Quot.sound
+CHECK FiveGap proof FiveCenters.uniform_gap | propext Classical.choice Quot.sound
+CHECK FiveGap proof FiveCenters.charge_gram | propext Classical.choice Quot.sound
+MODULE FiveMark 18
+CHECK FiveMark proof FiveCenters.complete.eq_1 | propext Classical.choice Quot.sound
+CHECK FiveMark proof FiveCenters.one_more_prediction | propext Classical.choice Quot.sound
+CHECK FiveMark proof FiveCenters.block_constraint | propext Classical.choice Quot.sound
+CHECK FiveMark proof FiveCenters.block_score | propext Classical.choice Quot.sound
+CHECK FiveMark proof FiveCenters.block_score._simp_1_2 | propext
+CHECK FiveMark proof FiveCenters.block_score._simp_1_7 | propext
+CHECK FiveMark proof FiveCenters.block_score._simp_1_4 | propext
+CHECK FiveMark proof FiveCenters.block_score._simp_1_6 | propext Classical.choice Quot.sound
+CHECK FiveMark proof FiveCenters.remove_old_orthogonal | propext Classical.choice Quot.sound
+CHECK FiveMark proof FiveCenters.complete_pair | propext Classical.choice Quot.sound
+CHECK FiveMark proof FiveCenters.complete_unit | propext Classical.choice Quot.sound
+CHECK FiveMark proof FiveCenters.remove_old | propext Classical.choice Quot.sound
+CHECK FiveMark proof FiveCenters.block_score._simp_1_1 | propext
+CHECK FiveMark other FiveCenters.complete | propext Classical.choice Quot.sound
+CHECK FiveMark proof FiveCenters.block_score._simp_1_5 | propext
+CHECK FiveMark proof FiveCenters.block_score._simp_1_3 | propext
+CHECK FiveMark proof FiveCenters.inverse_test | propext Classical.choice Quot.sound
+CHECK FiveMark proof FiveCenters.kernel_test | propext Classical.choice Quot.sound
+MODULE FiveTrace 13
+CHECK FiveTrace proof FiveCenters.gain_parameter | propext Classical.choice Quot.sound
+CHECK FiveTrace proof FiveCenters.degree_trace._simp_1_1 | propext Quot.sound
+CHECK FiveTrace proof FiveCenters.degree_trace._simp_1_5 | propext
+CHECK FiveTrace proof FiveCenters.degree_trace._simp_1_3 | propext
+CHECK FiveTrace proof FiveCenters.degree_trace._simp_1_8 | propext Classical.choice Quot.sound
+CHECK FiveTrace proof FiveCenters.degree_trace._simp_1_9 | propext
+CHECK FiveTrace proof FiveCenters.sum_trace | propext Classical.choice Quot.sound
+CHECK FiveTrace proof FiveCenters.filter_product | propext Classical.choice Quot.sound
+CHECK FiveTrace proof FiveCenters.degree_trace | propext Classical.choice Quot.sound
+CHECK FiveTrace proof FiveCenters.degree_trace._simp_1_6 | propext
+CHECK FiveTrace proof FiveCenters.degree_trace._simp_1_4 | propext
+CHECK FiveTrace proof FiveCenters.degree_trace._simp_1_2 | propext Quot.sound
+CHECK FiveTrace proof FiveCenters.degree_trace._simp_1_7 | propext
+MODULE FivePoint 5
+CHECK FivePoint proof FiveCenters.slope_sign | propext Classical.choice Quot.sound
+CHECK FivePoint proof FiveCenters.curve_contact | propext Classical.choice Quot.sound
+CHECK FivePoint proof FiveCenters.endpoint_affine | propext Classical.choice Quot.sound
+CHECK FivePoint proof FiveCenters.tail_cost | propext Classical.choice Quot.sound
+CHECK FivePoint proof FiveCenters.derivative_order | propext Classical.choice Quot.sound
+MODULE FiveTilt 15
+CHECK FiveTilt proof FiveCenters.ratio_step | propext Classical.choice Quot.sound
+CHECK FiveTilt proof FiveCenters.tensor_norm._simp_1_1 | propext
+CHECK FiveTilt proof FiveCenters.third_coefficient | propext Classical.choice Quot.sound
+CHECK FiveTilt proof FiveCenters.tensor_norm._simp_1_3 | propext
+CHECK FiveTilt proof FiveCenters.tensor_norm._simp_1_5 | propext
+CHECK FiveTilt proof FiveCenters.tilt_sum | propext Classical.choice Quot.sound
+CHECK FiveTilt proof FiveCenters.tilt_sum._simp_1_2 | propext Quot.sound
+CHECK FiveTilt proof FiveCenters.moment_ratio | propext Classical.choice Quot.sound
+CHECK FiveTilt proof FiveCenters.tensor_norm | propext Classical.choice Quot.sound
+CHECK FiveTilt proof FiveCenters.tensor_norm._simp_1_2 | propext
+CHECK FiveTilt proof FiveCenters.tensor_norm._simp_1_6 | propext Classical.choice Quot.sound
+CHECK FiveTilt proof FiveCenters.tensor_norm._simp_1_4 | propext
+CHECK FiveTilt proof FiveCenters.tensor_norm._simp_1_7 | propext
+CHECK FiveTilt proof FiveCenters.ratio_propagate | propext Classical.choice Quot.sound
+CHECK FiveTilt proof FiveCenters.tilt_sum._simp_1_1 | propext Quot.sound
+MODULE FiveAngle 23
+CHECK FiveAngle proof FiveCenters.enclose_increment | propext Classical.choice Quot.sound
+CHECK FiveAngle proof FiveCenters.chain_multiplier._simp_1_3 | propext
+CHECK FiveAngle proof FiveCenters.chain_multiplier._simp_1_5 | propext
+CHECK FiveAngle proof FiveCenters.chain_second._simp_1_5 | propext
+CHECK FiveAngle other FiveCenters.angleSign | propext Classical.choice Quot.sound
+CHECK FiveAngle proof FiveCenters.chain_second._simp_1_6 | propext Classical.choice Quot.sound
+CHECK FiveAngle proof FiveCenters.chain_second._simp_1_2 | propext
+CHECK FiveAngle proof FiveCenters.chain_second._simp_1_4 | propext
+CHECK FiveAngle proof FiveCenters.chain_second._simp_1_7 | propext
+CHECK FiveAngle proof FiveCenters.chain_multiplier | propext Classical.choice Quot.sound
+CHECK FiveAngle proof FiveCenters.chain_multiplier._simp_1_6 | propext Classical.choice Quot.sound
+CHECK FiveAngle proof FiveCenters.chain_multiplier._simp_1_2 | propext
+CHECK FiveAngle proof FiveCenters.chain_multiplier._simp_1_7 | propext
+CHECK FiveAngle proof FiveCenters.chain_multiplier._simp_1_4 | propext
+CHECK FiveAngle proof FiveCenters.angle_identity | propext Classical.choice Quot.sound
+CHECK FiveAngle proof FiveCenters.reciprocal_test | propext Classical.choice Quot.sound
+CHECK FiveAngle proof FiveCenters.chain_second | propext Classical.choice Quot.sound
+CHECK FiveAngle proof FiveCenters.angleSign._proof_1 | propext
+CHECK FiveAngle proof FiveCenters.angle_positive | propext Classical.choice Quot.sound
+CHECK FiveAngle proof FiveCenters.chain_second._simp_1_3 | propext
+CHECK FiveAngle proof FiveCenters.angleSign._proof_2 | propext
+CHECK FiveAngle proof FiveCenters.chain_second._simp_1_1 | propext
+CHECK FiveAngle proof FiveCenters.chain_multiplier._simp_1_1 | propext
+MODULE FiveContact 10
+CHECK FiveContact proof FiveCenters.ratio_obstruction | propext Classical.choice Quot.sound
+CHECK FiveContact proof FiveCenters.initial_defect | propext Classical.choice Quot.sound
+CHECK FiveContact proof FiveCenters.initial_comparison | propext Classical.choice Quot.sound
+CHECK FiveContact proof FiveCenters.chord_obstacle | propext Classical.choice Quot.sound
+CHECK FiveContact proof FiveCenters.tangent_bound | propext Classical.choice Quot.sound
+CHECK FiveContact proof FiveCenters.obstacle_tail | propext Classical.choice Quot.sound
+CHECK FiveContact proof FiveCenters.no_contact | propext Classical.choice Quot.sound
+CHECK FiveContact proof FiveCenters.first_zero | propext Classical.choice Quot.sound
+CHECK FiveContact other FiveCenters.obstacle | propext Classical.choice Quot.sound
+CHECK FiveContact proof FiveCenters.large_obstruction | propext Classical.choice Quot.sound
+MODULE FiveSeries 4
+CHECK FiveSeries proof FiveCenters.low_terms_sum._simp_1_1 | propext Classical.choice Quot.sound
+CHECK FiveSeries proof FiveCenters.low_terms_sum | propext Classical.choice Quot.sound
+CHECK FiveSeries proof FiveCenters.series_obstruction | propext Classical.choice Quot.sound
+CHECK FiveSeries proof FiveCenters.endpoint_upper | propext Classical.choice Quot.sound
+MODULE FiveBernstein 13
+CHECK FiveBernstein proof FiveCenters.cell_positive | propext Classical.choice Quot.sound
+CHECK FiveBernstein proof FiveCenters.alternative_test | propext Classical.choice Quot.sound
+CHECK FiveBernstein proof FiveCenters.lowTerms._proof_1 | propext
+CHECK FiveBernstein proof FiveCenters.top_test | propext Classical.choice Quot.sound
+CHECK FiveBernstein other FiveCenters.geoPoly | propext Classical.choice Quot.sound
+CHECK FiveBernstein other FiveCenters.bern | propext Classical.choice Quot.sound
+CHECK FiveBernstein proof FiveCenters.clear_geometric | propext Classical.choice Quot.sound
+CHECK FiveBernstein proof FiveCenters.geometric_test | propext Classical.choice Quot.sound
+CHECK FiveBernstein proof FiveCenters.lowTerms._proof_2 | propext
+CHECK FiveBernstein proof FiveCenters.lowTerms._proof_3 | propext
+CHECK FiveBernstein proof FiveCenters.bern_lower | propext Classical.choice Quot.sound
+CHECK FiveBernstein other FiveCenters.lowTerms | propext Classical.choice Quot.sound
+CHECK FiveBernstein other FiveCenters.partialA | propext Classical.choice Quot.sound
+MODULE FiveCells 6
+CHECK FiveCells proof FiveCenters.alternative_cell | propext Classical.choice Quot.sound
+CHECK FiveCells proof FiveCenters.first_contact_impossible | propext Classical.choice Quot.sound
+CHECK FiveCells proof FiveCenters.positive_on_cell | propext Classical.choice Quot.sound
+CHECK FiveCells other FiveCenters.enclosed | propext Classical.choice Quot.sound
+CHECK FiveCells proof FiveCenters.top_cell | propext Classical.choice Quot.sound
+CHECK FiveCells proof FiveCenters.geometric_cell | propext Classical.choice Quot.sound
+PASS 15 modules, 159 entries, 159 distinct names, 143 theorem entries
