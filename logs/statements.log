@@ -123,8 +123,10 @@ FiveCenters.uniform_gap.{u_1, u_2} {E : Type u_1} [NormedAddCommGroup E] [InnerP
   (hs : 2 * A * (1 + c) * g = 1) (hz : FiveCenters.mass z p ≤ g ^ 2 * FiveCenters.mass v p + FiveCenters.charge e L)
   (hL : ∀ (x : E), 0 ≤ L x)
   (compare :
-    ∀ (y : ℕ → E) (B : E → ℝ),
-      (∀ (x : E), 0 ≤ B x) → FiveCenters.fits y m C B → FiveCenters.score v y m ≤ M + A * FiveCenters.charge e B) :
+    (∀ (x : E), 0 ≤ L x + FiveCenters.surcharge v z p c g x) →
+      (FiveCenters.fits (FiveCenters.advance v z p c g) m C fun x => L x + FiveCenters.surcharge v z p c g x) →
+        FiveCenters.score v (FiveCenters.advance v z p c g) m ≤
+          M + A * FiveCenters.charge e fun x => L x + FiveCenters.surcharge v z p c g x) :
   FiveCenters.score v z m ≤ M - A * c ^ 2 * g ^ 2 * FiveCenters.mass v p + A * (1 + c) * FiveCenters.charge e L
 FiveCenters.choose_boost {A g : ℝ} (ha : 0 < A) (hg : 0 < g) (hs : 2 * A * g < 1) : ∃ c, 0 < c ∧ 2 * A * (1 + c) * g = 1
 FiveCenters.survives_errors {A c g t L s M u : ℝ} (hb : s ≤ M - A * c ^ 2 * g ^ 2 * t + A * (1 + c) * L)

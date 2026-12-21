@@ -25,7 +25,19 @@ Here \(u=\sqrt{d/n}\), \(r=k-1\), \(a=E\max Z_i/\sqrt{1-1/k}\), and the score me
 * [Mark](lean/FiveMark.lean). In §4.4 the rank-one constraint tested on a null vector gives `kernel_test`. Testing it on the pseudoinverse preimage gives `inverse_test`. `remove_old` and `remove_old_orthogonal` account for projection off one previous request. `complete`, `complete_unit` and `complete_pair` describe adding an independent unit sign to the predictor in \(L^2\) once orthogonality and pairing are known. `one_more_prediction` records monotonicity under an orthogonal increment. `block_constraint` and `block_score` apply coordinatewise in §5.2, with \(d\) there a time increment and \(k\) a kernel increment. The pseudoinverse range argument, conditional law, exposure, concentration, net passage and convergence of the product construction remain in the paper.
 * [Split](lean/FiveSplit.lean). `linear_increment` adds the second prediction in each direction assuming the covariance increment in (4). `last_parameter` and `half_angle` find the split \((\alpha,\beta)\) using \(t>0\). `improved_last` and `split_gain` prove strict improvement with old \(z\) kept on the first new pair and \(c\alpha v\) on the second, \(c=a/r\).
 * [Boost](lean/FiveBoost.lean). `advance` adds \(cg_*v_i\) on the first \(p\) rows, where \(p\) is \(b\) in Lemma 6. `surcharge` evaluates the extra matrix \(W\) on a direction. `gram_extra` and `surcharge_nonneg` prove the row bound and nonnegativity. `advance_bound` and `advance_fits` verify all prefix inequalities. `advance_score` gives the exact gain including a partially covered prefix.
-* [Gap](lean/FiveGap.lean). `charge` sums a quadratic form on a finite family. `charge_gram` and `charge_extra` assume Parseval. `choose_boost` fixes \(2A_*(1+c)g_*=1\). `deficit` simplifies the charged score. `uniform_gap` combines the full prefix modification with an explicit universal comparison hypothesis for the fixed frame list. Here `charge e L` equals \(r\epsilon\) for \(L=\epsilon I\). The trace bound on the old prefix is also a hypothesis. `survives_errors` absorbs the fixed-fraction error. The paper supplies the comparison by realizing fixed lists against the marked upper bound. It chooses the small prefix by the derivative at zero and splits a row when necessary.
+* [Gap](lean/FiveGap.lean). `charge` sums the allowance evaluated on a finite family. `charge_gram` and `charge_extra` assume Parseval. `choose_boost` fixes \(2A_*(1+c)g_*=1\). `deficit` simplifies the charged score. `uniform_gap` needs (12) only for the modified list `advance v z p c g` at the allowance `fun x => L x + surcharge v z p c g x`, conditional on its nonnegativity and the prefix constraints. Lean proves both conditions. `survives_errors` absorbs the fixed-fraction error.
+
+### Applying Lemma 6
+
+Use an orthonormal basis `e` of the contrast space, \(L(x)=\epsilon\|x\|^2\) with \(\epsilon\ge0\), \(g=g_*\) and \(p=b\). Then `charge e L` is \(r\epsilon\). The one enlarged allowance is
+\[
+ x^\top(\epsilon I+W)x
+ =\epsilon\|x\|^2+(c^2+c)g^2\sum_{i<p}\langle v_i,x\rangle^2
+    +c\sum_{i<p}\langle z_i,x\rangle^2.
+\]
+This is a positive semidefinite quadratic form by construction. Its charge is the trace of \(\epsilon I+W\). The frame rows \(v_i\) are unchanged, so their final Gram remains the identity. With these facts, (12) gives exactly the hypothesis `compare`. The final [application test](checks/Statements.lean) instantiates `uniform_gap` with this scalar initial slack, checks its trace and uses only this one comparison. No extension of (12) to arbitrary nonnegative functions is needed.
+
+The paper supplies (12) by realizing fixed lists against the marked upper bound. It chooses the small prefix by the derivative at zero and splits a row when necessary. Its bound on the old prefix mass is the hypothesis `hz`. The formal argument takes these inputs and proves the resulting deficit.
 
 ## Sections 7–8
 

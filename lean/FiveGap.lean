@@ -30,17 +30,19 @@ theorem deficit {s M A L c g t z : ℝ}
     s ≤ M - A*c^2*g^2*t + A*(1+c)*L := by
   linear_combination hp + A*c*hz + c*g*t*hs
 
-/-- The list comparison is a hypothesis, applied to the enlarged Gram budget. -/
+/-- Only the comparison for this modified list and its enlarged Gram budget is needed. -/
 theorem uniform_gap (e : ι → E) (parseval : ∀ v, ∑ i, gram v (e i) = ‖v‖^2)
     (v z : ℕ → E) (p m : ℕ) (hpm : p ≤ m)
     (C : ℕ → E → ℝ) (L : E → ℝ) (old : fits z m C L)
     {M A c g : ℝ} (ha : 0 < A) (hc : 0 < c) (hs : 2*A*(1+c)*g = 1)
     (hz : mass z p ≤ g^2*mass v p + charge e L)
     (hL : ∀ x, 0 ≤ L x)
-    (compare : ∀ (y : ℕ → E) (B : E → ℝ), (∀ x, 0 ≤ B x) → fits y m C B →
-      score v y m ≤ M + A*charge e B) :
+    (compare : (∀ x, 0 ≤ L x + surcharge v z p c g x) →
+      fits (advance v z p c g) m C (fun x => L x + surcharge v z p c g x) →
+      score v (advance v z p c g) m ≤
+        M + A*charge e (fun x => L x + surcharge v z p c g x)) :
     score v z m ≤ M - A*c^2*g^2*mass v p + A*(1+c)*charge e L := by
-  have h := compare _ _ (fun x => add_nonneg (hL x)
+  have h := compare (fun x => add_nonneg (hL x)
     (surcharge_nonneg v z p (g := g) hc.le x)) (advance_fits v old p hc.le)
   rw [advance_score, min_eq_right hpm, charge_extra e parseval] at h
   exact deficit ha hc hs hz h

@@ -117,3 +117,24 @@ import FiveCells
 #check FiveCenters.alternative_cell
 #check FiveCenters.top_cell
 #check FiveCenters.first_contact_impossible
+
+/- Lemma 6 with scalar initial slack. Supply (12) only for the specified
+   modified list and the sum of the scalar and rank-one quadratic forms. -/
+open FiveCenters Finset in
+example {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    {ι : Type*} [Fintype ι] (e : ι → E)
+    (parseval : ∀ v, ∑ i, gram v (e i) = ‖v‖^2) (he : ∀ i, ‖e i‖ = 1)
+    (v z : ℕ → E) (p m : ℕ) (hpm : p ≤ m) (C : ℕ → E → ℝ)
+    {ε M A c g : ℝ} (hε : 0 ≤ ε) (old : fits z m C (fun x => ε*‖x‖^2))
+    (ha : 0 < A) (hc : 0 < c) (hs : 2*A*(1+c)*g = 1)
+    (hz : mass z p ≤ g^2*mass v p + (Fintype.card ι : ℝ)*ε)
+    (compare : (∀ x, 0 ≤ ε*‖x‖^2 + surcharge v z p c g x) →
+      fits (advance v z p c g) m C (fun x => ε*‖x‖^2 + surcharge v z p c g x) →
+      score v (advance v z p c g) m ≤
+        M + A*charge e (fun x => ε*‖x‖^2 + surcharge v z p c g x)) :
+    score v z m ≤ M - A*c^2*g^2*mass v p + A*(1+c)*((Fintype.card ι : ℝ)*ε) := by
+  have trace : charge e (fun x => ε*‖x‖^2) = (Fintype.card ι : ℝ)*ε := by
+    simp [charge, he]
+  rw [← trace] at hz ⊢
+  exact uniform_gap e parseval v z p m hpm C _ old ha hc hs hz
+    (fun x => mul_nonneg hε (sq_nonneg _)) compare

@@ -31,6 +31,8 @@ PASS 15 modules, 159 entries, 159 distinct names, 143 theorem entries
 88 theorem types and axiom reports, 16 definition displays.
 ```
 
-The named theorem count excludes generated equations. The Lean negative tests cover a changed source, an altered dependency revision, an omitted report, an unexpected axiom in a log, a missing module, a placeholder proof, an invalid proof and an unused axiom. The certificate runner rejects disabled C++ assertions, fast math, both optimized Python checkers and a one-unit change to a printed coefficient. Negative fixtures live in memory or temporary directories. A guard rejection is an expected diagnostic.
+The named theorem count excludes generated equations. The final example in [Statements.lean](checks/Statements.lean) checks the application of `uniform_gap` with only the single quadratic allowance in Lemma 6. It is compiled during every full run and is outside the project theorem count.
+
+The Lean negative tests cover a changed source, an altered dependency revision, an omitted report, an unexpected axiom in a log, a missing module, a placeholder proof, an invalid proof and an unused axiom. The certificate runner rejects disabled C++ assertions, fast math, both optimized Python checkers and a one-unit change to a printed coefficient. Negative fixtures live in memory or temporary directories. A guard rejection is an expected diagnostic.
 
 The hashes detect changes relative to this manifest. Compiler, runtime, dependencies, package cache and the integrity of the manifest itself are trust inputs. Read the [statement guide](SCOPE.md) for the remaining mathematical obligations.
