@@ -1,25 +1,106 @@
-# Statements and evidence
+# What the Lean proofs establish
 
-This guide follows **Gaussian k-Means and the Change at Five Centers**. The numbering in the review manuscript is used throughout. Every named Lean declaration is in `FiveCenters`. The [exact statements](logs/statements.log) give all quantifiers. [Axiom reports](logs/lean.log) cover 88 named proofs. [Inspection](logs/inspection.log) covers generated declarations too. The [numerical interface](CERTIFICATES.md) gives the precise predicates, program, intervals, errors and negative tests. The paper is a written proof. A successful run verifies its indicated components.
+This guide follows *Gaussian k-Means and the Change at Five Centers* and uses the numbering of the paper. The [statement listing](logs/statements.log) shows the complete types of the main results and of the definitions in them.
 
-## How the parts fit together
+The library has two parts. The first (144 modules, namespace `GaussianCenters`) proves every numbered result of the paper without hypotheses. The second (15 modules, namespace `FiveCenters`) holds the separate reductions of the first version, which check single steps of the written proof. The first part does not use the second, and it does not use the [numerical certificates](CERTIFICATES.md).
 
-| Paper result | Checked steps | Inputs still needed |
+## Main results
+
+| Paper | Lean | Status |
 |---|---|---|
-| Theorem 1, optimum | Lemmas 2–3 and Proposition 4 below reduce the benchmark to a scalar variational problem. Lean checks parts of the algebra. | Gaussian population rigidity, uniform localization, empirical replacement, pressure and pinning. |
-| Theorem 1, bounded caps | Section 5.1, `split_gain` and `linear_increment` give a strictly better last pair at every nonzero last frame row. | Exposure, finite-list realization, compactness and removal of trailing zero rows. |
-| Theorem 1, attaining the optimum for 2–4 | Section 5.2 block arithmetic, the scalar pointwise test, angle sign and the interval computation. | The Gaussian row construction, the mesh limit, identities for the faces and concavity from calculus. |
-| Theorem 1, positive linear obstruction from five | Lemma 6, `uniform_gap`, `first_contact_impossible` and `ratio_obstruction`. | Matrix prediction and price bounds, a prefix crossing the chosen trace, variational contact, the enclosed numerical inputs. |
+| Theorem 1, a constant $M_k\in[a,\sqrt r]$ given by (6), $\sup_AS(A)\to M_k$ in probability, attainment for $k\le4$ if and only if $T\to\infty$, the gap $\eta_k$ below $\delta_kd$ products for every $k\ge5$, and attainment with $d$ products | `product_threshold` in [FiveHead](lean/FiveHead.lean) | Proved |
+| Lemma 2, localization, for every nearest optimum of every competitive tuple at once | `localize` in [FiveLocal](lean/FiveLocal.lean) | Proved |
+| Lemma 2, a measurable choice of the nearest optimum | `exists_nearest` in [FiveNearest](lean/FiveNearest.lean) | Proved |
+| Lemma 3, replacement by the Gaussian field, without and with marks | `replacement_plain`, `replacement_marked` in [FiveFrames](lean/FiveFrames.lean) | Proved |
+| Lemma 3, the largest score is close to its mean | `replacement_near` in [FiveFrames](lean/FiveFrames.lean) | Proved |
+| The Gaussian fields $Z$ and $Z^L$ exist with continuous paths | `field_exists`, `mark_exists` in [FiveModel](lean/FiveModel.lean) | Proved |
+| Bounded centered marks exist for every $L\succeq0$ | `tags_exist` in [FiveFrames](lean/FiveFrames.lean) | Proved |
+| Proposition 4, (7) and (8) | `frame_benchmark`, `frame_marked` in [FiveFrames](lean/FiveFrames.lean) | Proved |
+| Proposition 5, parts 1 and 2 | `products_few`, `products_many` in [FiveProducts](lean/FiveProducts.lean) | Proved |
+| Proposition 5, part 3 | `products_attain` in [FiveAttain](lean/FiveAttain.lean), with `seeds_exist` in [FiveSeeds](lean/FiveSeeds.lean) | Proved |
+| Lemma 6 | `low_costly` in [FiveBounds](lean/FiveBounds.lean) | Proved |
+| Section 2, the curve $\chi(s)=\xi(sI)$ | `chi_xi` in [FiveSpell](lean/FiveSpell.lean) | Proved |
+| Section 2, $K=\chi'$ is the trace of $C(sI)$ | `clue_slope` in [FiveStein](lean/FiveStein.lean) | Proved |
+| Section 2, inequalities (4) and (5), and $h_0=a^2/r$ | `forecast_rise` in [FiveLinear](lean/FiveLinear.lean), `small_trace` in [FiveSpare](lean/FiveSpare.lean), `bend_start` in [FiveBounds](lean/FiveBounds.lean) | Proved, (5) for $\operatorname{tr}R<1$ |
+| Section 3, the minimizer $P$ in (6) exists and is unique, $a\le M_k\le\sqrt r$ | `optimal_unique` in [FiveMinim](lean/FiveMinim.lean), `exists_profile`, `crown_ge`, `crown_le` in [FiveBounds](lean/FiveBounds.lean) | Proved |
+| Section 3, the limit of the largest score in the notation of the simplex | `full_limit` in [FiveCrown](lean/FiveCrown.lean), `crown_limit` in [FiveHead](lean/FiveHead.lean) | Proved |
+| Section 5, the price (12) of extra predictions | `probe` in [FiveProbe](lean/FiveProbe.lean) | Proved |
+| Section 5.1, a longer list is better, and a fixed number of products falls short for every $k$ | `list_split`, `few_below`, `few_products` in [FiveFew](lean/FiveFew.lean) | Proved |
+| Section 5.2, the explicit lists in blocks and their value | `block_feasible`, `block_lists` in [FiveBlock](lean/FiveBlock.lean) | Proved |
+| Section 7, the gap for every $k\ge5$ | `five_costly` in [FiveLarge](lean/FiveLarge.lean) | Proved |
+| Section 8.1, $h^{-1/2}$ is concave for $k=2,3,4$ | `recipe_small` in [FiveQuartet](lean/FiveQuartet.lean) | Proved |
+| Reading the columns, $d$ products attain the best score | `columns_attain` in [FiveColumns](lean/FiveColumns.lean) | Proved |
+| The simplex exists, and $a$ in terms of independent normals | `exists_simplex` in [FiveSimplex](lean/FiveSimplex.lean), `radius_eq` in [FiveHead](lean/FiveHead.lean) | Proved |
 
-Here \(u=\sqrt{d/n}\), \(r=k-1\), \(a=E\max Z_i/\sqrt{1-1/k}\), and the score measures improvements in distortion in units of \(2au\). The cap counts individual products by the data matrix or its transpose. Each vector in a block costs one. Limits are joint \(d,n/d\to\infty\) at fixed \(k\). No model of floating point access, finite-run performance, sample Lloyd limit, weak signal, increasing \(k\) or optimal fraction of products is formalized.
+The paper makes no claim on running time, and there is none here. A procedure is a family of measurable functions, and no program for them is given.
 
-## Section 2 and Proposition 4
+### How to read the statements
+
+* The number of centers is $k=r+1$. `radius r` is $a$, `S X A` is $S(A)$ and `datalaw n d` is the law of an $n\times d$ matrix of independent standard normals. The limits are taken along any sequences `n d : ℕ → ℕ` with $d\to\infty$ and $n/d\to\infty$. There is no further rate condition.
+* `Procedure Ω n d β` is a randomized adaptive procedure. `ask j` is request $j$ as a function of the seed in `Ω` and all earlier replies. It is a pair of a vector on the columns and a vector on the rows, and `one` says that one of the two is zero. So each request is one product with $\mathbf X$ or with $\mathbf X^\top$. `out` is the output as a function of the seed and all replies, and `result T` is the output after `T` requests. The functions are arbitrary measurable functions. The cap is deterministic. A procedure which stops early makes empty requests until the cap.
+* `Attain r ρ n d T P` says that $\sup_AS(A)-S(A_{\rm out})\to0$ in probability, where `ρ k` is the law of the seed. `Possible r n d T` says that some family of procedures attains the optimum with at most $T$ products.
+* In `product_threshold` the constant `M` is one number for the given $k$. For every regular simplex `e` it equals $\sqrt r\,\mathcal P(\chi)$.
+* `Simplex r e` says that the $r+1$ vectors `e i` in $\mathbb R^r$ are unit vectors with inner products $-1/r$. The contrast space $E$ of the paper is identified with $\mathbb R^r$ in this way. `top e x` is $f(x)=\max_i\langle e_i,x\rangle$ and `mean (top e)` is $a$ (`radius_eq`).
+* Power series are given by their coefficients. `chi e` holds the coefficients of $\chi$ (`chi_xi`), `ser c s` is the sum of the series at $s$, and `up` differentiates. So `ser (up (chi e))` is $K$ and `ser (up (up (chi e)))` is $h$.
+* `Good b` says that $b$ is continuous, nonincreasing, concave and nonnegative on $[0,1]$, positive before one, with integrable reciprocal. `energy c b` is the integral in (6), `width` its least value $\mathcal P(\chi)$ and `crown e` is $M_k=\sqrt r\,\mathcal P(\chi)$. `Optimal` says that a curve is the minimizer. In `frame_marked` the curve `B` is any minimizer, so it is $P$.
+* `Projection.Gibbs.St d (Fin r)` is the set of $d\times r$ matrices with orthonormal columns, and `fr u` is the matrix $Q$. `sites a e u` are the optimal sites $aQe_i$, `Nearest e A u` says that they are nearest to the sites `A`, `sitescore` is $S$ and `framescore` is the score $\mathcal D(Q)$ of a frame. In `localize` the event concerns all sites with $S(A)\ge-B$ and all their nearest optima.
+* `xi f R` is $\xi(R)$, the covariance of $f(Y)$ and $f(Y')$ for standard normal vectors with $\mathbb E YY'^\top=R$. `GaussField Z P c` says that $Z$ is a centered Gaussian process with continuous paths and covariance `c`. `xicov e u v` is $\xi(Q^\top V)$. `MarkField` adds an independent matrix $G$ of standard normals, and `withlin Z G L` is $Z^L(Q)=Z(Q)+\langle GL^{1/2},Q\rangle$. Lemma 3 and Proposition 4 hold for every such field on any probability spaces.
+* `Tags ν w W` says that the marks `w` are centered and bounded by `W`, and `marks ν w` is their second moment matrix.
+* `forecast e R` is the matrix $C(R)$ and `clue e R` its trace. `win e x` is the winning vertex $g(x)$, and at a tie the first one is taken. The conditional mean of the winner given the shared part is `look`.
+* `small_trace` is (5) for $\operatorname{tr}R<1$, the case which Lemma 6 needs. It bounds the increase of the trace from zero, where the trace is $K(0)=0$ by `clue_slope`.
+* `Feasible e p L v z` is (10). The rows and pairings are numbered from zero, so the prediction at step `j` uses the frame rows before `j`. `tale p v z` is the value of the list.
+* In `products_few` and `products_many` the list is the one of the paper. `vees` are the frame rows and `zees` the pairings of the requests with the winners (`tie`). `frameval` is the score of the returned frame. The length is $T+r$.
+* In `products_attain` the marks come with independent signs. `Seeds ν w N L β` says that `w` has mean zero, second moment `L` and bound `β`, and that `N y j` are signs, each of which can be flipped without a change of the law, of the marks and of the other signs. The signs are the randomness of the procedure. `seeds_exist` gives such marks for every $L\succeq0$. `scored` is the marked score $\mathcal D^L$.
+* `Costly e` is the second assertion of Theorem 1 for the simplex `e`. `Attains` is `Attain` in the notation of the simplex.
+* `recipe c` is $h^{-1/2}$. `tiled` and `stage` are the lists of Section 5.2 on a uniform mesh.
+
+### Order of the proof
+
+| Step | Modules |
+|---|---|
+| The pressure formula for many small rows per dimension. Small rows are merged by repeated halving, and the formula of the projection pursuit companion applies to the merged rows | [FiveHalf](lean/FiveHalf.lean), [FiveTaylor](lean/FiveTaylor.lean), [FivePath](lean/FivePath.lean), [FiveCold](lean/FiveCold.lean), [FiveMerge](lean/FiveMerge.lean), [FivePress](lean/FivePress.lean), [FiveMany](lean/FiveMany.lean) |
+| Scalar paths are enough for a function with the symmetry of the simplex | [FiveAmplitude](lean/FiveAmplitude.lean), [FiveSlope](lean/FiveSlope.lean), [FiveWave](lean/FiveWave.lean), [FiveReg](lean/FiveReg.lean), [FiveSimplex](lean/FiveSimplex.lean), [FiveMono](lean/FiveMono.lean), [FiveJoin](lean/FiveJoin.lean), [FiveTurn](lean/FiveTurn.lean), [FiveSame](lean/FiveSame.lean), [FiveFlat](lean/FiveFlat.lean), [FiveScalar](lean/FiveScalar.lean), [FiveIso](lean/FiveIso.lean) |
+| The integral formula (6) | [FiveCurve](lean/FiveCurve.lean), [FiveFloor](lean/FiveFloor.lean), [FiveToll](lean/FiveToll.lean), [FiveWidth](lean/FiveWidth.lean), [FiveLine](lean/FiveLine.lean), [FiveMeet](lean/FiveMeet.lean), [FiveReach](lean/FiveReach.lean), [FiveTrunc](lean/FiveTrunc.lean), [FiveUncap](lean/FiveUncap.lean) |
+| The largest score over all frames, for functions with linear growth | [FiveCover](lean/FiveCover.lean), [FiveModulus](lean/FiveModulus.lean), [FiveSubg](lean/FiveSubg.lean), [FiveLoose](lean/FiveLoose.lean), [FiveRise](lean/FiveRise.lean), [FiveField](lean/FiveField.lean), [FivePart](lean/FivePart.lean), [FiveBig](lean/FiveBig.lean), [FiveFree](lean/FiveFree.lean), [FiveOpen](lean/FiveOpen.lean), [FiveWhole](lean/FiveWhole.lean), [FivePeak](lean/FivePeak.lean), [FiveCap](lean/FiveCap.lean), [FiveConc](lean/FiveConc.lean) |
+| Power series of the curve | [FiveMehler](lean/FiveMehler.lean), [FiveHerm](lean/FiveHerm.lean), [FivePower](lean/FivePower.lean), [FiveLink](lean/FiveLink.lean), [FiveBow](lean/FiveBow.lean), [FiveSpell](lean/FiveSpell.lean) |
+| Localization, and the limit over all sites | [FiveShell](lean/FiveShell.lean), [FiveTop](lean/FiveTop.lean), [FivePop](lean/FivePop.lean), [FiveGain](lean/FiveGain.lean), [FiveProc](lean/FiveProc.lean), [FiveChoose](lean/FiveChoose.lean), [FiveNearest](lean/FiveNearest.lean), [FiveLocal](lean/FiveLocal.lean), [FiveCrown](lean/FiveCrown.lean) |
+| Marks | [FiveMarkup](lean/FiveMarkup.lean), [FiveTag](lean/FiveTag.lean), [FiveSeeds](lean/FiveSeeds.lean) |
+| The matrix $C(R)$, inequalities (4) and (5), $K=\chi'$ | [FiveWin](lean/FiveWin.lean), [FiveMixed](lean/FiveMixed.lean), [FiveTwist](lean/FiveTwist.lean), [FiveSpare](lean/FiveSpare.lean), [FiveInfer](lean/FiveInfer.lean), [FiveLinear](lean/FiveLinear.lean), [FiveHermite](lean/FiveHermite.lean), [FiveStein](lean/FiveStein.lean) |
+| Products yield lists | [FiveAsk](lean/FiveAsk.lean), [FiveOracle](lean/FiveOracle.lean), [FiveSway](lean/FiveSway.lean), [FiveSteer](lean/FiveSteer.lean), [FiveHerd](lean/FiveHerd.lean), [FiveList](lean/FiveList.lean), [FiveCrowd](lean/FiveCrowd.lean), [FiveTails](lean/FiveTails.lean), [FiveCore](lean/FiveCore.lean), [FiveTrail](lean/FiveTrail.lean), [FiveOdds](lean/FiveOdds.lean), [FiveSolid](lean/FiveSolid.lean), [FivePair](lean/FivePair.lean), [FiveProducts](lean/FiveProducts.lean) |
+| Lists are realized by products | [FiveIdeal](lean/FiveIdeal.lean), [FivePerfect](lean/FivePerfect.lean), [FiveClay](lean/FiveClay.lean), [FiveScout](lean/FiveScout.lean), [FiveDrill](lean/FiveDrill.lean), [FiveStage](lean/FiveStage.lean), [FiveFair](lean/FiveFair.lean), [FiveCourse](lean/FiveCourse.lean), [FiveRealize](lean/FiveRealize.lean), [FiveReplay](lean/FiveReplay.lean), [FiveAttain](lean/FiveAttain.lean) |
+| The price (12), Lemma 6 and a fixed number of products | [FiveProbe](lean/FiveProbe.lean), [FiveLag](lean/FiveLag.lean), [FiveShort](lean/FiveShort.lean), [FiveBounds](lean/FiveBounds.lean), [FiveFew](lean/FiveFew.lean) |
+| The optimal profile and where it starts | [FiveClose](lean/FiveClose.lean), [FiveStrict](lean/FiveStrict.lean), [FiveMinim](lean/FiveMinim.lean), [FiveVary](lean/FiveVary.lean), [FiveStart](lean/FiveStart.lean), [FiveTangent](lean/FiveTangent.lean), [FiveTouch](lean/FiveTouch.lean) |
+| Exact forms and bounds for $h_0,\alpha,a_2,a_3,a_4$ | [FiveLift](lean/FiveLift.lean), [FiveWords](lean/FiveWords.lean), [FiveRace](lean/FiveRace.lean), [FiveMix](lean/FiveMix.lean), [FiveTour](lean/FiveTour.lean), [FiveTypes](lean/FiveTypes.lean), [FivePsi](lean/FivePsi.lean), [FiveTally](lean/FiveTally.lean), [FiveDigits](lean/FiveDigits.lean), [FiveConst](lean/FiveConst.lean), [FiveRoom](lean/FiveRoom.lean) |
+| Five to eight centers, nine and more centers | [FiveFirst](lean/FiveFirst.lean), [FiveMills](lean/FiveMills.lean), [FiveLarge](lean/FiveLarge.lean) |
+| Two, three and four centers | [FiveBlock](lean/FiveBlock.lean), [FiveReached](lean/FiveReached.lean), [FiveOrth](lean/FiveOrth.lean), [FiveArcs](lean/FiveArcs.lean), [FiveCone](lean/FiveCone.lean), [FiveQuad](lean/FiveQuad.lean), [FiveHexa](lean/FiveHexa.lean), [FiveTwin](lean/FiveTwin.lean), [FiveBent](lean/FiveBent.lean), [FiveTrio](lean/FiveTrio.lean), [FiveRegion](lean/FiveRegion.lean), [FiveQuartet](lean/FiveQuartet.lean) |
+| Gaussian fields | [FiveCentral](lean/FiveCentral.lean), [FivePaths](lean/FivePaths.lean), [FiveFixed](lean/FiveFixed.lean), [FiveReplace](lean/FiveReplace.lean), [FiveCovar](lean/FiveCovar.lean), [FiveMarked](lean/FiveMarked.lean), [FiveFrames](lean/FiveFrames.lean), [FiveNoise](lean/FiveNoise.lean), [FiveGrown](lean/FiveGrown.lean), [FiveExists](lean/FiveExists.lean), [FiveModel](lean/FiveModel.lean) |
+| Theorem 1 | [FiveColumns](lean/FiveColumns.lean), [FiveHead](lean/FiveHead.lean) |
+
+### Where the Lean proof takes another route
+
+The statements are those of the paper. Some arguments differ from the written proof.
+
+* The paper replaces the rows by a Gaussian field (Lemma 3) and then finds the largest value of the field (Proposition 4) from results of Issa, Chen, and Chen and Sen. In Lean the limit is found for the rows. Many small rows are merged into rows whose number is a large multiple of the dimension, and the pressure formula of the companion paper on projection pursuit applies to them. The results for the Gaussian field follow. At a fixed dimension the scores of the rows tend to the field by the central limit theorem when the number of rows grows, and so both have the same limit. No result of the papers above is used or assumed.
+* The uniqueness of the optimal population simplex and its stability come from the Lean library of the companion paper on rigidity.
+* For $k=2,3,4$ the paper checks the concavity of $h^{-1/2}$ on 1024 intervals with an interval program. In Lean it follows from differential equations for Gaussian integrals over products of cones, and for four centers from two polynomial estimates, one for each half of the interval.
+* For $k=5,\dots,8$ the bounds on $h_0,\alpha,a_2,a_3,a_4$ come from finite sums of rational numbers with proved error bounds. Lean's kernel evaluates them. The intervals are wider than those of the paper and enough for the test (18).
+* For $k\ge9$ the inequality $h_0+\alpha>1$ comes from a bound for the ratio of moments in (16). The ratio of the normal density and distribution function is convex, and this bounds the mean of the tilted law. That is enough for all $k\ge17$ at once. For $k=9,\dots,16$ rational bounds on the integrals are used as well.
+
+The library uses the modules of three companion papers, for the exposure of adaptive products and tail bounds (projection access, Hexagon 2612.05496), for the pressure formula and nets on frames (projection pursuit, Hexagon 2612.05214) and for optimal Gaussian quantizers (rigidity, Hexagon 2612.04928). They are fetched at the commits pinned in [companions.py](lean/companions.py) and rebuilt with this library, and the [audit](logs/inspection.log) covers them.
+
+## Separate reductions of the written proof
+
+These 15 modules are from the first version of the companion. Their names are in the namespace `FiveCenters`. They check single deterministic steps of the written proof. The remarks on steps that "are written" or "remain in the paper" describe the reductions alone. All these steps are proved in the first part, sometimes by the other route above. The [numerical interface](CERTIFICATES.md) gives the predicates, program, intervals, errors and negative tests that belong to them.
+
+Here \(u=\sqrt{d/n}\), \(r=k-1\), \(a=E\max Z_i/\sqrt{1-1/k}\), and the score measures improvements in distortion in units of \(2au\). The cap counts individual products by the data matrix or its transpose. Each vector in a block costs one.
+
+### Section 2 and Proposition 4
 
 * [Geometry](lean/FiveGeometry.lean). `expected_gain` substitutes the oriented population simplex value into the score. `assign_mean` is the single-coordinate group-mean identity, summed over coordinates in the paper. `localization` transfers an increment estimate to scores given population optimality. `winner_strip` records the squared perturbation estimate for a fraction outside a tie strip. `face_gain` changes the probability into the chance-corrected derivative. `radius_bounds` and `positive_curve` give the square-root identity and pointwise lower bound used in (6). Compactness, row-set bounds, probability estimates and the replacement by a Gaussian field in Lemmas 2 and 3 are written.
 * [Pressure](lean/FivePressure.lean). `orbit_trace` identifies the contrast eigenvalue from a constant diagonal, constant off-diagonal, zero row sums and trace \(r\). `pin_pressure` cancels the common diagonal correction and scalar tilt between two pressure inequalities, with the spherical pressure expressed in units of \(\beta\). `pressure_limit` closes the comparison when the positive error can be arbitrarily small. `diagonal_normalization` records the factor \(\sqrt r\) in the marked upper bound. The hypotheses for Issa, Chen, and Chen–Sen, the restriction of the product integral, polar and radial comparisons and convex extension are checked in the text. These results are essential hypotheses, not machine-checked consequences.
 * [Trace](lean/FiveTrace.lean). `filter_product` bounds the product of all the other eigenvalues by \(t^j\). `degree_trace` assumes nonnegative weights \(w_{ia}\) with first-index marginal \(c/r\), a nonnegative first factor with sum \(t\), and remaining product at most \(t^j\). It proves the bound \(ct^{j+1}/r\) for that term. `sum_trace` sums these estimates for convergent series. The Hermite representation, covariance monotonicity and the symmetry giving the marginal are written. Here \(j\) counts slots after the first. `gain_parameter` converts the strict initial test into \(2A_*a/r<1\).
 
-## Proposition 5 and Sections 5–6
+### Proposition 5 and Sections 5–6
 
 * [Base](lean/FiveBase.lean). `gram` is \(\langle v,x\rangle^2\), `gramSum` its sum, `mass` the sum of squared norms, `score` the sum of the pairings. All ranges start at zero. `fits` tests each quadratic form through request \(j\) against the allowance \(C(j)+L\) **before** that request. Thus \(C(j)(x)=x^\top C(R_j)x\) when the paper's current request is \(j+1\). The frame constraint is separate. `gram_nonneg`, `gram_scale`, `prefix_step`, `pair_scale`, `split_gram`, `split_value` and `split_first` give the bookkeeping for a proportional row split. `projection_price` completes the weighted square.
 * [Mark](lean/FiveMark.lean). In §4.4 the rank-one constraint tested on a null vector gives `kernel_test`. Testing it on the pseudoinverse preimage gives `inverse_test`. `remove_old` and `remove_old_orthogonal` account for projection off one previous request. `complete`, `complete_unit` and `complete_pair` describe adding an independent unit sign to the predictor in \(L^2\) once orthogonality and pairing are known. `one_more_prediction` records monotonicity under an orthogonal increment. `block_constraint` and `block_score` apply coordinatewise in §5.2, with \(d\) there a time increment and \(k\) a kernel increment. The pseudoinverse range argument, conditional law, exposure, concentration, net passage and convergence of the product construction remain in the paper.
@@ -27,7 +108,7 @@ Here \(u=\sqrt{d/n}\), \(r=k-1\), \(a=E\max Z_i/\sqrt{1-1/k}\), and the score me
 * [Boost](lean/FiveBoost.lean). `advance` adds \(cg_*v_i\) on the first \(p\) rows, where \(p\) is \(b\) in Lemma 6. `surcharge` evaluates the extra matrix \(W\) on a direction. `gram_extra` and `surcharge_nonneg` prove the row bound and nonnegativity. `advance_bound` and `advance_fits` verify all prefix inequalities. `advance_score` gives the exact gain including a partially covered prefix.
 * [Gap](lean/FiveGap.lean). `charge` sums the allowance evaluated on a finite family. `charge_gram` and `charge_extra` assume Parseval. `choose_boost` fixes \(2A_*(1+c)g_*=1\). `deficit` simplifies the charged score. `uniform_gap` needs (12) only for the modified list `advance v z p c g` at the allowance `fun x => L x + surcharge v z p c g x`, conditional on its nonnegativity and the prefix constraints. Lean proves both conditions. `survives_errors` absorbs the fixed-fraction error.
 
-### Applying Lemma 6
+#### Applying Lemma 6
 
 Use an orthonormal basis `e` of the contrast space, \(L(x)=\epsilon\|x\|^2\) with \(\epsilon\ge0\), \(g=g_*\) and \(p=b\). Then `charge e L` is \(r\epsilon\). The one enlarged allowance is
 \[
@@ -39,7 +120,7 @@ This is a positive semidefinite quadratic form by construction. Its charge is th
 
 The paper supplies (12) by realizing fixed lists against the marked upper bound. It chooses the small prefix by the derivative at zero and splits a row when necessary. Its bound on the old prefix mass is the hypothesis `hz`. The formal argument takes these inputs and proves the resulting deficit.
 
-## Sections 7–8
+### Sections 7–8
 
 * [Point](lean/FivePoint.lean) checks the strict tail perturbation `tail_cost`, reciprocal comparison `derivative_order`, initial derivative sign `slope_sign`, two-sided variation `curve_contact` and a supporting-line endpoint inequality `endpoint_affine`. Existence of the minimizer, the Hessian measure, support of the curvature measure, first variation and Taylor expansions are written.
 * [Tilt](lean/FiveTilt.lean). `tensor_norm` and `third_coefficient` recover (15) from the moment identities. `moment_ratio` checks (16) given the two integration-by-parts identities. `tilt_sum` proves the increasing-covariance inequality for finite weights. The paper uses its integral analogue, obtained by the same symmetrization. `ratio_step` and `ratio_propagate` transfer a normalized bound and propagate it from 18.

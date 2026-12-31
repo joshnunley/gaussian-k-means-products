@@ -4,3 +4,4 @@ Python 3.12.11
 git version 2.43.0
 Linux x86_64
 LEAN_NUM_THREADS=4
+GCC 14.2.0

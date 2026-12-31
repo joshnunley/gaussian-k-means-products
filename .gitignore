@@ -1,0 +1,10 @@
+lean/.lake/
+*.olean
+*.olean.*
+*.ilean
+__pycache__/
+.venv/
+.DS_Store
+lean/Access*.lean
+lean/Pursuit*.lean
+lean/Rigid*.lean

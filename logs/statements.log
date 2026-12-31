@@ -1,3 +1,734 @@
+@GaussianCenters.product_threshold : ∀ {r : ℕ},
+  0 < r →
+    ∃ M,
+      GaussianCenters.radius r ≤ M ∧
+        M ≤ √↑r ∧
+          (∀ (e : Fin (r + 1) → Projection.Law.Ev r),
+              GaussianCenters.Simplex r e → M = √↑r * GaussianCenters.width (GaussianCenters.chi e)) ∧
+            (∀ {n d : ℕ → ℕ},
+                Filter.Tendsto d Filter.atTop Filter.atTop →
+                  Filter.Tendsto (fun k => ↑(n k) / ↑(d k)) Filter.atTop Filter.atTop →
+                    ∀ ε > 0,
+                      Filter.Tendsto
+                        (fun k => (GaussianCenters.datalaw (n k) (d k)) {X | ε ≤ |(⨆ A, GaussianCenters.S X A) - M|})
+                        Filter.atTop (nhds 0)) ∧
+              (r + 1 ≤ 4 →
+                  ∀ {n d T : ℕ → ℕ},
+                    Filter.Tendsto d Filter.atTop Filter.atTop →
+                      Filter.Tendsto (fun k => ↑(n k) / ↑(d k)) Filter.atTop Filter.atTop →
+                        (GaussianCenters.Possible r n d T ↔ Filter.Tendsto T Filter.atTop Filter.atTop)) ∧
+                (5 ≤ r + 1 →
+                    ∃ δ > 0,
+                      ∃ η > 0,
+                        (∀ {Ω : ℕ → Type} [inst : (k : ℕ) → MeasurableSpace (Ω k)]
+                            (ρ : (k : ℕ) → MeasureTheory.Measure (Ω k))
+                            [∀ (k : ℕ), MeasureTheory.IsProbabilityMeasure (ρ k)] {n d T : ℕ → ℕ}
+                            (P :
+                              (k : ℕ) →
+                                GaussianCenters.Procedure (Ω k) (n k) (d k) (Fin (r + 1) → Projection.Law.Ev (d k))),
+                            Filter.Tendsto d Filter.atTop Filter.atTop →
+                              Filter.Tendsto (fun k => ↑(n k) / ↑(d k)) Filter.atTop Filter.atTop →
+                                (∀ᶠ (k : ℕ) in Filter.atTop, ↑(T k) ≤ δ * ↑(d k)) →
+                                  Filter.Tendsto
+                                    (fun k =>
+                                      ((ρ k).prod (GaussianCenters.datalaw (n k) (d k)))
+                                        {p | M - η ≤ GaussianCenters.S p.2 ((P k).result (T k) p.1 p.2)})
+                                    Filter.atTop (nhds 0)) ∧
+                          ∀ {n d T : ℕ → ℕ},
+                            Filter.Tendsto d Filter.atTop Filter.atTop →
+                              Filter.Tendsto (fun k => ↑(n k) / ↑(d k)) Filter.atTop Filter.atTop →
+                                GaussianCenters.Possible r n d T → ∀ᶠ (k : ℕ) in Filter.atTop, δ * ↑(d k) < ↑(T k)) ∧
+                  ∀ {n d T : ℕ → ℕ}, (∀ᶠ (k : ℕ) in Filter.atTop, d k ≤ T k) → GaussianCenters.Possible r n d T
+@GaussianCenters.crown_limit : ∀ {r : ℕ} {e : Fin (r + 1) → Projection.Law.Ev r},
+  GaussianCenters.Simplex r e →
+    ∀ {n d : ℕ → ℕ},
+      Filter.Tendsto d Filter.atTop Filter.atTop →
+        Filter.Tendsto (fun k => ↑(n k) / ↑(d k)) Filter.atTop Filter.atTop →
+          ∀ {ε : ℝ},
+            0 < ε →
+              Filter.Tendsto
+                (fun k =>
+                  (GaussianCenters.datalaw (n k) (d k))
+                    {X | ε ≤ |(⨆ A, GaussianCenters.S X A) - GaussianCenters.crown e|})
+                Filter.atTop (nhds 0)
+@GaussianCenters.exists_nearest : ∀ {d r : ℕ},
+  r ≤ d →
+    ∀ (a : ℝ) (e : Fin (r + 1) → Projection.Law.Ev r),
+      ∃ q,
+        Measurable q ∧
+          ∀ (A : Fin (r + 1) → Projection.Law.Ev d) (u : Projection.Gibbs.St d (Fin r)),
+            ∑ j, ‖A j - GaussianCenters.sites a e (q A) j‖ ^ 2 ≤ ∑ j, ‖A j - GaussianCenters.sites a e u j‖ ^ 2
+@GaussianCenters.localize : ∀ {r : ℕ} {e : Fin (r + 1) → Projection.Law.Ev r},
+  GaussianCenters.Simplex r e →
+    ∀ {n d : ℕ → ℕ},
+      Filter.Tendsto d Filter.atTop Filter.atTop →
+        Filter.Tendsto (fun k => ↑(n k) / ↑(d k)) Filter.atTop Filter.atTop →
+          ∀ (B : ℝ) {τ : ℝ},
+            0 < τ →
+              Filter.Tendsto
+                (fun k =>
+                  (GaussianCenters.datalaw (n k) (d k)).real
+                    {X |
+                      ∃ A u,
+                        GaussianCenters.Nearest e A u ∧
+                          -B ≤ GaussianCenters.sitescore e X A ∧
+                            GaussianCenters.framescore e X u + τ < GaussianCenters.sitescore e X A})
+                Filter.atTop (nhds 0)
+@GaussianCenters.replacement_marked : ∀ {r : ℕ} {e : Fin (r + 1) → Projection.Law.Ev r} {Y : Type}
+  [inst : MeasurableSpace Y] {ν : MeasureTheory.Measure Y} [MeasureTheory.IsProbabilityMeasure ν]
+  {w : Y → Projection.Law.Ev r} {W : ℝ} {n d : ℕ → ℕ} {Ω : ℕ → Type u_1} [inst_2 : (k : ℕ) → MeasurableSpace (Ω k)]
+  {P : (k : ℕ) → MeasureTheory.Measure (Ω k)} {Z : (k : ℕ) → Projection.Gibbs.St (d k) (Fin r) → Ω k → ℝ}
+  {G : (k : ℕ) → Ω k → Fin (d k) → Fin r → ℝ},
+  GaussianCenters.Simplex r e →
+    GaussianCenters.Tags ν w W →
+      Filter.Tendsto d Filter.atTop Filter.atTop →
+        Filter.Tendsto (fun k => ↑(n k) / ↑(d k)) Filter.atTop Filter.atTop →
+          (∀ (k : ℕ), GaussianCenters.MarkField e (Z k) (G k) (P k)) →
+            Filter.Tendsto
+              (fun k =>
+                ∫ (z : Fin (n k) → Y × (Fin (d k) → ℝ)),
+                    ⨆ u,
+                      (√(↑(n k) * ↑(d k)))⁻¹ *
+                        ∑ l,
+                          (GaussianCenters.top e (WithLp.toLp 2 ((Projection.Gibbs.fr u).transpose.mulVec (z l).2)) -
+                              GaussianCenters.radius r +
+                            inner ℝ (w (z l).1)
+                              (WithLp.toLp 2
+                                ((Projection.Gibbs.fr u).transpose.mulVec
+                                  (z l).2))) ∂GaussianCenters.rowlaw ν (n k) (d k) -
+                  (√↑(d k))⁻¹ *
+                    ∫ (ω : Ω k), ⨆ u, GaussianCenters.withlin (Z k) (G k) (GaussianCenters.marks ν w) u ω ∂P k)
+              Filter.atTop (nhds 0)
+@GaussianCenters.replacement_plain : ∀ {r : ℕ} {e : Fin (r + 1) → Projection.Law.Ev r} {n d : ℕ → ℕ} {Ω : ℕ → Type u_1}
+  [inst : (k : ℕ) → MeasurableSpace (Ω k)] {P : (k : ℕ) → MeasureTheory.Measure (Ω k)}
+  {Z : (k : ℕ) → Projection.Gibbs.St (d k) (Fin r) → Ω k → ℝ},
+  GaussianCenters.Simplex r e →
+    Filter.Tendsto d Filter.atTop Filter.atTop →
+      Filter.Tendsto (fun k => ↑(n k) / ↑(d k)) Filter.atTop Filter.atTop →
+        (∀ (k : ℕ), GaussianCenters.GaussField (Z k) (P k) (GaussianCenters.xicov e)) →
+          Filter.Tendsto
+            (fun k =>
+              ∫ (X : Fin (n k) → Fin (d k) → ℝ),
+                  ⨆ u,
+                    (√(↑(n k) * ↑(d k)))⁻¹ *
+                      ∑ l,
+                        (GaussianCenters.top e (WithLp.toLp 2 ((Projection.Gibbs.fr u).transpose.mulVec (X l))) -
+                          GaussianCenters.radius r) ∂GaussianCenters.datalaw (n k) (d k) -
+                (√↑(d k))⁻¹ * ∫ (ω : Ω k), ⨆ u, Z k u ω ∂P k)
+            Filter.atTop (nhds 0)
+@GaussianCenters.replacement_near : ∀ {r : ℕ} {e : Fin (r + 1) → Projection.Law.Ev r} {n d : ℕ → ℕ},
+  GaussianCenters.Simplex r e →
+    Filter.Tendsto d Filter.atTop Filter.atTop →
+      Filter.Tendsto (fun k => ↑(n k) / ↑(d k)) Filter.atTop Filter.atTop →
+        ∀ {ε : ℝ},
+          0 < ε →
+            Filter.Tendsto
+              (fun k =>
+                (GaussianCenters.datalaw (n k) (d k))
+                  {X |
+                    ε ≤
+                      |(⨆ u,
+                            (√(↑(n k) * ↑(d k)))⁻¹ *
+                              ∑ l,
+                                (GaussianCenters.top e
+                                    (WithLp.toLp 2 ((Projection.Gibbs.fr u).transpose.mulVec (X l))) -
+                                  GaussianCenters.radius r)) -
+                          ∫ (X : Fin (n k) → Fin (d k) → ℝ),
+                            ⨆ u,
+                              (√(↑(n k) * ↑(d k)))⁻¹ *
+                                ∑ l,
+                                  (GaussianCenters.top e
+                                      (WithLp.toLp 2 ((Projection.Gibbs.fr u).transpose.mulVec (X l))) -
+                                    GaussianCenters.radius r) ∂GaussianCenters.datalaw (n k) (d k)|})
+              Filter.atTop (nhds 0)
+@GaussianCenters.field_exists : ∀ {r d : ℕ} {e : Fin (r + 1) → Projection.Law.Ev r},
+  GaussianCenters.Simplex r e →
+    r ≤ d →
+      ∃ Ω x P,
+        ∃ (_ : MeasureTheory.IsProbabilityMeasure P),
+          ∃ Z,
+            (∀ (u : Projection.Gibbs.St d (Fin r)), Measurable (Z u)) ∧
+              GaussianCenters.GaussField Z P (GaussianCenters.xicov e)
+@GaussianCenters.mark_exists : ∀ {r d : ℕ} {e : Fin (r + 1) → Projection.Law.Ev r},
+  GaussianCenters.Simplex r e →
+    r ≤ d → ∃ Ω x P, ∃ (_ : MeasureTheory.IsProbabilityMeasure P), ∃ Z G, GaussianCenters.MarkField e Z G P
+@GaussianCenters.frame_benchmark : ∀ {r : ℕ} {e : Fin (r + 1) → Projection.Law.Ev r} {d : ℕ → ℕ} {Ω : ℕ → Type u_1}
+  [inst : (k : ℕ) → MeasurableSpace (Ω k)] {P : (k : ℕ) → MeasureTheory.Measure (Ω k)}
+  {Z : (k : ℕ) → Projection.Gibbs.St (d k) (Fin r) → Ω k → ℝ},
+  GaussianCenters.Simplex r e →
+    Filter.Tendsto d Filter.atTop Filter.atTop →
+      (∀ (k : ℕ), GaussianCenters.GaussField (Z k) (P k) (GaussianCenters.xicov e)) →
+        Filter.Tendsto (fun k => (√↑(d k))⁻¹ * ∫ (ω : Ω k), ⨆ u, Z k u ω ∂P k) Filter.atTop
+          (nhds (√↑r * GaussianCenters.width (GaussianCenters.chi e)))
+@GaussianCenters.frame_marked : ∀ {r : ℕ} {e : Fin (r + 1) → Projection.Law.Ev r} {d : ℕ → ℕ} {Ω : ℕ → Type u_1}
+  [inst : (k : ℕ) → MeasurableSpace (Ω k)] {P : (k : ℕ) → MeasureTheory.Measure (Ω k)}
+  {Z : (k : ℕ) → Projection.Gibbs.St (d k) (Fin r) → Ω k → ℝ} {G : (k : ℕ) → Ω k → Fin (d k) → Fin r → ℝ},
+  GaussianCenters.Simplex r e →
+    ∀ {L : Projection.Law.Mt r},
+      Matrix.PosSemidef L →
+        Filter.Tendsto d Filter.atTop Filter.atTop →
+          (∀ (k : ℕ), GaussianCenters.MarkField e (Z k) (G k) (P k)) →
+            ∀ {B : ℝ → ℝ},
+              GaussianCenters.Good B →
+                GaussianCenters.energy (GaussianCenters.chi e) B = GaussianCenters.width (GaussianCenters.chi e) →
+                  Filter.limsup
+                      (fun k => ↑((√↑(d k))⁻¹ * ∫ (ω : Ω k), ⨆ u, GaussianCenters.withlin (Z k) (G k) L u ω ∂P k))
+                      Filter.atTop ≤
+                    ↑(√↑r * GaussianCenters.width (GaussianCenters.chi e) + √↑r / 2 * B 0 * Matrix.trace L)
+@GaussianCenters.tags_exist : ∀ {r : ℕ} {L : Projection.Law.Mt r},
+  Matrix.PosSemidef L →
+    ∃ Y x ν,
+      ∃ (_ : MeasureTheory.IsProbabilityMeasure ν),
+        ∃ w W, GaussianCenters.Tags ν w W ∧ GaussianCenters.marks ν w = L ∧ ∫ (y : Y), ‖w y‖ ^ 2 ∂ν = Matrix.trace L
+@GaussianCenters.products_few : ∀ {r : ℕ} {e : Fin (r + 1) → Projection.Law.Ev r} {Ω : ℕ → Type u_1}
+  [inst : (k : ℕ) → MeasurableSpace (Ω k)] (ρ : (k : ℕ) → MeasureTheory.Measure (Ω k))
+  [∀ (k : ℕ), MeasureTheory.IsProbabilityMeasure (ρ k)] {n d T : ℕ → ℕ}
+  (P : (k : ℕ) → GaussianCenters.Procedure (Ω k) (n k) (d k) (Matrix (Fin (d k)) (Fin r) ℝ)),
+  GaussianCenters.Simplex r e →
+    (∀ (k : ℕ) (ω : Ω k) (X : Matrix (Fin (n k)) (Fin (d k)) ℝ),
+        ((P k).result (T k) ω X).transpose * (P k).result (T k) ω X = 1) →
+      Filter.Tendsto d Filter.atTop Filter.atTop →
+        Filter.Tendsto (fun k => ↑(n k) / ↑(d k)) Filter.atTop Filter.atTop →
+          Filter.Tendsto (fun k => ↑(T k + r) / ↑(d k)) Filter.atTop (nhds 0) →
+            ∀ {ε : ℝ},
+              0 < ε →
+                Filter.Tendsto
+                  (fun k =>
+                    ((ρ k).prod (GaussianCenters.datalaw (n k) (d k)))
+                      {p |
+                        ¬(|(P k).frameval (T k) e p -
+                                  GaussianCenters.tale (T k + r) ((P k).vees (T k) p) ((P k).zees (T k) e p)| ≤
+                              ε ∧
+                            GaussianCenters.Feasible e (T k + r) (ε • 1) ((P k).vees (T k) p) ((P k).zees (T k) e p))})
+                  Filter.atTop (nhds 0)
+@GaussianCenters.products_many : ∀ {r : ℕ} {e : Fin (r + 1) → Projection.Law.Ev r},
+  GaussianCenters.Simplex r e →
+    ∃ C > 0,
+      ∀ {Ω : ℕ → Type u_1} [inst : (k : ℕ) → MeasurableSpace (Ω k)] (ρ : (k : ℕ) → MeasureTheory.Measure (Ω k))
+        [∀ (k : ℕ), MeasureTheory.IsProbabilityMeasure (ρ k)] {n d : ℕ → ℕ}
+        (P : (k : ℕ) → GaussianCenters.Procedure (Ω k) (n k) (d k) (Matrix (Fin (d k)) (Fin r) ℝ)) {δ : ℝ},
+        0 < δ →
+          δ < 1 / 2 →
+            (∀ (k : ℕ) (ω : Ω k) (X : Matrix (Fin (n k)) (Fin (d k)) ℝ),
+                ((P k).result ⌊δ * ↑(d k)⌋₊ ω X).transpose * (P k).result ⌊δ * ↑(d k)⌋₊ ω X = 1) →
+              Filter.Tendsto d Filter.atTop Filter.atTop →
+                Filter.Tendsto (fun k => ↑(n k) / ↑(d k)) Filter.atTop Filter.atTop →
+                  ∀ {ε : ℝ},
+                    0 < ε →
+                      Filter.Tendsto
+                        (fun k =>
+                          ((ρ k).prod (GaussianCenters.datalaw (n k) (d k)))
+                            {p |
+                              ¬(|(P k).frameval ⌊δ * ↑(d k)⌋₊ e p -
+                                        GaussianCenters.tale (⌊δ * ↑(d k)⌋₊ + r) ((P k).vees ⌊δ * ↑(d k)⌋₊ p)
+                                          ((P k).zees ⌊δ * ↑(d k)⌋₊ e p)| ≤
+                                    C * √δ ∧
+                                  GaussianCenters.Feasible e (⌊δ * ↑(d k)⌋₊ + r) (ε • 1) ((P k).vees ⌊δ * ↑(d k)⌋₊ p)
+                                    ((P k).zees ⌊δ * ↑(d k)⌋₊ e p))})
+                        Filter.atTop (nhds 0)
+@GaussianCenters.products_attain : ∀ {r p : ℕ} {e : Fin (r + 1) → Projection.Law.Ev r} {Y : Type}
+  [inst : MeasurableSpace Y],
+  GaussianCenters.Simplex r e →
+    ∀ {ν : MeasureTheory.Measure Y} [MeasureTheory.IsProbabilityMeasure ν] {w : Y → Projection.Law.Ev r} {N : Y → ℕ → ℝ}
+      {L : Projection.Law.Mt r} {β : ℝ},
+      GaussianCenters.Seeds ν w N L β →
+        ∀ {v z : ℕ → Projection.Law.Ev r},
+          GaussianCenters.Feasible e p L v z →
+            ∀ {ε : ℝ},
+              0 < ε →
+                ∃ P,
+                  (∀ (n d : ℕ),
+                      r ≤ d →
+                        ∀ (ω : Fin n → Y) (X : Matrix (Fin n) (Fin d) ℝ),
+                          ((P n d).result (2 * p) ω X).transpose * (P n d).result (2 * p) ω X = 1) ∧
+                    ∀ {n d : ℕ → ℕ},
+                      Filter.Tendsto d Filter.atTop Filter.atTop →
+                        Filter.Tendsto (fun k => ↑(n k) / ↑(d k)) Filter.atTop Filter.atTop →
+                          Filter.Tendsto
+                            (fun k =>
+                              ((MeasureTheory.Measure.pi fun x => ν).prod (GaussianCenters.datalaw (n k) (d k)))
+                                {q |
+                                  ε <
+                                    |GaussianCenters.scored e w q.1 q.2 ((P (n k) (d k)).result (2 * p) q.1 q.2) -
+                                        GaussianCenters.tale p v z|})
+                            Filter.atTop (nhds 0)
+@GaussianCenters.low_costly : ∀ {r : ℕ} {e : Fin (r + 1) → Projection.Law.Ev r},
+  GaussianCenters.Simplex r e →
+    ∀ {P : ℝ → ℝ},
+      GaussianCenters.Optimal (GaussianCenters.chi e) P →
+        P 0 < 1 / √(GaussianCenters.ser (GaussianCenters.up (GaussianCenters.up (GaussianCenters.chi e))) 0) →
+          GaussianCenters.Costly e
+@GaussianCenters.chi_xi : ∀ {r : ℕ} {e : Fin (r + 1) → Projection.Law.Ev r} {s : ℝ},
+  GaussianCenters.Simplex r e →
+    s ∈ Set.Icc 0 1 → GaussianCenters.xi (GaussianCenters.top e) (s • 1) = GaussianCenters.ser (GaussianCenters.chi e) s
+@GaussianCenters.exists_profile : ∀ {r : ℕ} {e : Fin (r + 1) → Projection.Law.Ev r},
+  GaussianCenters.Simplex r e → ∃ P, GaussianCenters.Optimal (GaussianCenters.chi e) P
+@GaussianCenters.optimal_unique : ∀ {c : ℕ → ℝ},
+  GaussianCenters.Curve c →
+    ∀ {P Q : ℝ → ℝ},
+      GaussianCenters.Good P →
+        GaussianCenters.Good Q →
+          GaussianCenters.energy c P = GaussianCenters.width c →
+            GaussianCenters.energy c Q = GaussianCenters.width c → Set.EqOn P Q (Set.Icc 0 1)
+@GaussianCenters.crown_ge : ∀ {r : ℕ} {e : Fin (r + 1) → Projection.Law.Ev r},
+  GaussianCenters.Simplex r e → GaussianCenters.mean (GaussianCenters.top e) ≤ GaussianCenters.crown e
+@GaussianCenters.crown_le : ∀ {r : ℕ} {e : Fin (r + 1) → Projection.Law.Ev r},
+  GaussianCenters.Simplex r e → GaussianCenters.crown e ≤ √↑r
+@GaussianCenters.bend_start : ∀ {r : ℕ} {e : Fin (r + 1) → Projection.Law.Ev r},
+  GaussianCenters.Simplex r e →
+    GaussianCenters.up (GaussianCenters.up (GaussianCenters.chi e)) 0 =
+      GaussianCenters.mean (GaussianCenters.top e) ^ 2 / ↑r
+@GaussianCenters.full_limit : ∀ {r : ℕ} {e : Fin (r + 1) → Projection.Law.Ev r},
+  GaussianCenters.Simplex r e →
+    ∀ {n d : ℕ → ℕ},
+      Filter.Tendsto d Filter.atTop Filter.atTop →
+        Filter.Tendsto (fun k => ↑(n k) / ↑(d k)) Filter.atTop Filter.atTop →
+          ∀ {t : ℝ},
+            0 < t →
+              Filter.Tendsto
+                (fun k =>
+                  (GaussianCenters.datalaw (n k) (d k)).real
+                    {X | t ≤ |GaussianCenters.topscore e X - GaussianCenters.crown e|})
+                Filter.atTop (nhds 0)
+@GaussianCenters.clue_slope : ∀ {r : ℕ} {e : Fin (r + 1) → Projection.Law.Ev r},
+  GaussianCenters.Simplex r e →
+    ∀ {s : ℝ},
+      s ∈ Set.Ico 0 1 →
+        GaussianCenters.clue e (s • 1) = GaussianCenters.ser (GaussianCenters.up (GaussianCenters.chi e)) s
+@GaussianCenters.forecast_rise : ∀ {r : ℕ} {e : Fin (r + 1) → Projection.Law.Ev r},
+  GaussianCenters.Simplex r e →
+    ∀ {R T : Projection.Law.Mt r},
+      0 ≤ R →
+        R ≤ T →
+          T ≤ 1 →
+            GaussianCenters.forecast e R + (GaussianCenters.mean (GaussianCenters.top e) / ↑r) ^ 2 • (T - R) ≤
+              GaussianCenters.forecast e T
+@GaussianCenters.small_trace : ∀ {r : ℕ} {e : Fin (r + 1) → Projection.Law.Ev r},
+  GaussianCenters.Simplex r e →
+    ∀ {R : Projection.Law.Mt r},
+      0 ≤ R →
+        Matrix.trace R < 1 →
+          GaussianCenters.clue e R - GaussianCenters.clue e 0 ≤ GaussianCenters.clue e (Matrix.trace R • 1) / ↑r
+@GaussianCenters.seeds_exist : ∀ {r : ℕ} {L : Projection.Law.Mt r},
+  Matrix.PosSemidef L →
+    ∃ w β,
+      GaussianCenters.Seeds (GaussianCenters.tosses.prod GaussianCenters.tosses) w
+        (fun q j => GaussianCenters.signum (q.2 j)) L β
+@GaussianCenters.probe : ∀ {r p : ℕ} {e : Fin (r + 1) → Projection.Law.Ev r},
+  GaussianCenters.Simplex r e →
+    ∀ {L : Projection.Law.Mt r},
+      Matrix.PosSemidef L →
+        ∀ {v z : ℕ → Projection.Law.Ev r},
+          GaussianCenters.Feasible e p L v z →
+            ∀ {b : ℝ → ℝ},
+              GaussianCenters.Good b →
+                GaussianCenters.tale p v z ≤
+                  √↑r * (GaussianCenters.energy (GaussianCenters.chi e) b + Matrix.trace L * b 0 / 2)
+@GaussianCenters.list_split : ∀ {r : ℕ} {e : Fin (r + 1) → Projection.Law.Ev r} {p : ℕ},
+  GaussianCenters.Simplex r e →
+    ∀ {v z : ℕ → Projection.Law.Ev r},
+      GaussianCenters.Feasible e p 0 v z →
+        ∃ p' v' z', GaussianCenters.Feasible e p' 0 v' z' ∧ GaussianCenters.tale p v z < GaussianCenters.tale p' v' z'
+@GaussianCenters.few_below : ∀ {r : ℕ} {e : Fin (r + 1) → Projection.Law.Ev r},
+  GaussianCenters.Simplex r e →
+    ∀ (p : ℕ),
+      ∃ ε₀ > 0,
+        ∃ η > 0,
+          ∀ (v z : ℕ → Projection.Law.Ev r),
+            GaussianCenters.Feasible e p (ε₀ • 1) v z → GaussianCenters.tale p v z ≤ GaussianCenters.crown e - η
+@GaussianCenters.few_products : ∀ {r : ℕ} {e : Fin (r + 1) → Projection.Law.Ev r},
+  GaussianCenters.Simplex r e →
+    ∀ (m : ℕ),
+      ∃ η > 0,
+        ∀ {Ω : ℕ → Type} [inst : (k : ℕ) → MeasurableSpace (Ω k)] (ρ : (k : ℕ) → MeasureTheory.Measure (Ω k))
+          [∀ (k : ℕ), MeasureTheory.IsProbabilityMeasure (ρ k)] {n d T : ℕ → ℕ}
+          (P : (k : ℕ) → GaussianCenters.Procedure (Ω k) (n k) (d k) (Fin (r + 1) → Projection.Law.Ev (d k))),
+          Filter.Tendsto d Filter.atTop Filter.atTop →
+            Filter.Tendsto (fun k => ↑(n k) / ↑(d k)) Filter.atTop Filter.atTop →
+              (∀ᶠ (k : ℕ) in Filter.atTop, T k ≤ m) →
+                Filter.Tendsto
+                  (fun k =>
+                    ((ρ k).prod (GaussianCenters.datalaw (n k) (d k)))
+                      {p | GaussianCenters.crown e - η ≤ GaussianCenters.sitescore e p.2 ((P k).result (T k) p.1 p.2)})
+                  Filter.atTop (nhds 0)
+@GaussianCenters.block_feasible : ∀ {r : ℕ} {e : Fin (r + 1) → Projection.Law.Ev r},
+  GaussianCenters.Simplex r e →
+    ∀ {m : ℕ},
+      0 < m →
+        GaussianCenters.Feasible e (r * m) 0 (GaussianCenters.tiled r fun x => (√↑m)⁻¹)
+          (GaussianCenters.tiled r (GaussianCenters.stage (GaussianCenters.chi e) r m))
+@GaussianCenters.block_lists : ∀ {r : ℕ} {e : Fin (r + 1) → Projection.Law.Ev r},
+  GaussianCenters.Simplex r e →
+    ∀ {ε : ℝ},
+      0 < ε →
+        ∃ p v z,
+          GaussianCenters.Feasible e p 0 v z ∧
+            (√↑r *
+                  ∫ (s : ℝ) in 0..1,
+                    √(GaussianCenters.ser (GaussianCenters.up (GaussianCenters.up (GaussianCenters.chi e))) s)) -
+                ε <
+              GaussianCenters.tale p v z
+@GaussianCenters.recipe_small : ∀ {r : ℕ} {e : Fin (r + 1) → Projection.Law.Ev r},
+  GaussianCenters.Simplex r e → r ≤ 3 → ConcaveOn ℝ (Set.Ico 0 1) (GaussianCenters.recipe (GaussianCenters.chi e))
+@GaussianCenters.columns_attain : ∀ {r : ℕ} {e : Fin (r + 1) → Projection.Law.Ev r},
+  GaussianCenters.Simplex r e →
+    ∀ {n d T : ℕ → ℕ},
+      (∀ᶠ (k : ℕ) in Filter.atTop, d k ≤ T k) →
+        ∃ Ω x ρ, ∃ (_ : ∀ (k : ℕ), MeasureTheory.IsProbabilityMeasure (ρ k)), ∃ P, GaussianCenters.Attains e ρ n d T P
+@GaussianCenters.five_costly : ∀ {r : ℕ} {e : Fin (r + 1) → Projection.Law.Ev r},
+  GaussianCenters.Simplex r e → 4 ≤ r → GaussianCenters.Costly e
+@GaussianCenters.exists_simplex : ∀ {r : ℕ}, 0 < r → ∃ e, GaussianCenters.Simplex r e
+@GaussianCenters.radius_eq : ∀ {r : ℕ} {e : Fin (r + 1) → Projection.Law.Ev r},
+  GaussianCenters.Simplex r e → GaussianCenters.mean (GaussianCenters.top e) = GaussianCenters.radius r
+def GaussianCenters.radius : ℕ → ℝ :=
+fun r => (∫ (z : Fin (r + 1) → ℝ), Finset.univ.sup' ⋯ z ∂Projection.Gibbs.gauss (Fin (r + 1))) / √(↑r / (↑r + 1))
+def GaussianCenters.S : {r n d : ℕ} → (Fin n → Fin d → ℝ) → (Fin (r + 1) → Projection.Law.Ev d) → ℝ :=
+fun {r n d} X A =>
+  (((↑n)⁻¹ * ∑ l, Finset.univ.sup' ⋯ fun j => X l ⬝ᵥ (A j).ofLp - ‖A j‖ ^ 2 / 2) - GaussianCenters.radius r ^ 2 / 2) /
+    (GaussianCenters.radius r * √(↑d / ↑n))
+def GaussianCenters.Attain : (r : ℕ) →
+  {Ω : ℕ → Type} →
+    [inst : (k : ℕ) → MeasurableSpace (Ω k)] →
+      ((k : ℕ) → MeasureTheory.Measure (Ω k)) →
+        (n d : ℕ → ℕ) →
+          (ℕ → ℕ) →
+            ((k : ℕ) → GaussianCenters.Procedure (Ω k) (n k) (d k) (Fin (r + 1) → Projection.Law.Ev (d k))) → Prop :=
+fun r {Ω} [(k : ℕ) → MeasurableSpace (Ω k)] ρ n d T P =>
+  ∀ ε > 0,
+    Filter.Tendsto
+      (fun k =>
+        ((ρ k).prod (GaussianCenters.datalaw (n k) (d k)))
+          {p | ε ≤ |(⨆ A, GaussianCenters.S p.2 A) - GaussianCenters.S p.2 ((P k).result (T k) p.1 p.2)|})
+      Filter.atTop (nhds 0)
+def GaussianCenters.Possible : ℕ → (ℕ → ℕ) → (ℕ → ℕ) → (ℕ → ℕ) → Prop :=
+fun r n d T =>
+  ∃ Ω x ρ, ∃ (_ : ∀ (k : ℕ), MeasureTheory.IsProbabilityMeasure (ρ k)), ∃ P, GaussianCenters.Attain r ρ n d T P
+structure GaussianCenters.Procedure.{u_1, u_2} (Ω : Type u_1) [MeasurableSpace Ω] (n d : ℕ) (β : Type u_2)
+  [MeasurableSpace β] : Type (max u_1 u_2)
+number of parameters: 6
+fields:
+  GaussianCenters.Procedure.ask : ℕ → Ω × GaussianCenters.Replies n d → (Fin d → ℝ) × (Fin n → ℝ)
+  GaussianCenters.Procedure.out : Ω × GaussianCenters.Replies n d → β
+  GaussianCenters.Procedure.ask_meas : ∀ (j : ℕ), Measurable (self.ask j)
+  GaussianCenters.Procedure.out_meas : Measurable self.out
+  GaussianCenters.Procedure.one : ∀ (j : ℕ) (s : Ω × GaussianCenters.Replies n d),
+      (self.ask j s).1 = 0 ∨ (self.ask j s).2 = 0
+constructor:
+  GaussianCenters.Procedure.mk.{u_1, u_2} {Ω : Type u_1} [MeasurableSpace Ω] {n d : ℕ} {β : Type u_2}
+    [MeasurableSpace β] (ask : ℕ → Ω × GaussianCenters.Replies n d → (Fin d → ℝ) × (Fin n → ℝ))
+    (out : Ω × GaussianCenters.Replies n d → β) (ask_meas : ∀ (j : ℕ), Measurable (ask j)) (out_meas : Measurable out)
+    (one : ∀ (j : ℕ) (s : Ω × GaussianCenters.Replies n d), (ask j s).1 = 0 ∨ (ask j s).2 = 0) :
+    GaussianCenters.Procedure Ω n d β
+def GaussianCenters.Procedure.replies.{u_1, u_2} : {Ω : Type u_1} →
+  [inst : MeasurableSpace Ω] →
+    {n d : ℕ} →
+      {β : Type u_2} →
+        [inst_1 : MeasurableSpace β] →
+          GaussianCenters.Procedure Ω n d β → Ω → Matrix (Fin n) (Fin d) ℝ → ℕ → GaussianCenters.Replies n d :=
+fun {Ω} [MeasurableSpace Ω] {n d} {β} [MeasurableSpace β] P ω X x =>
+  Nat.brecOn x (GaussianCenters.Procedure.replies._f P ω X)
+def GaussianCenters.Procedure.result.{u_1, u_2} : {Ω : Type u_1} →
+  [inst : MeasurableSpace Ω] →
+    {n d : ℕ} →
+      {β : Type u_2} →
+        [inst_1 : MeasurableSpace β] → GaussianCenters.Procedure Ω n d β → ℕ → Ω → Matrix (Fin n) (Fin d) ℝ → β :=
+fun {Ω} [MeasurableSpace Ω] {n d} {β} [MeasurableSpace β] P T ω X => P.out (ω, P.replies ω X T)
+@[reducible] def GaussianCenters.datalaw : (n d : ℕ) → MeasureTheory.Measure (Fin n → Fin d → ℝ) :=
+fun n d => MeasureTheory.Measure.pi fun x => Projection.Gibbs.gauss (Fin d)
+structure GaussianCenters.Simplex (r : ℕ) (e : Fin (r + 1) → EuclideanSpace ℝ (Fin r)) : Prop
+number of parameters: 2
+fields:
+  GaussianCenters.Simplex.one : ∀ (i : Fin (r + 1)), inner ℝ (e i) (e i) = 1
+  GaussianCenters.Simplex.off : ∀ (i j : Fin (r + 1)), i ≠ j → inner ℝ (e i) (e j) = -1 / ↑r
+constructor:
+  GaussianCenters.Simplex.mk {r : ℕ} {e : Fin (r + 1) → EuclideanSpace ℝ (Fin r)}
+    (one : ∀ (i : Fin (r + 1)), inner ℝ (e i) (e i) = 1)
+    (off : ∀ (i j : Fin (r + 1)), i ≠ j → inner ℝ (e i) (e j) = -1 / ↑r) : GaussianCenters.Simplex r e
+def GaussianCenters.top : {r : ℕ} → (Fin (r + 1) → Projection.Law.Ev r) → Projection.Law.Ev r → ℝ :=
+fun {r} e x => Finset.univ.sup' ⋯ fun i => inner ℝ (e i) x
+def GaussianCenters.mean : {r : ℕ} → (Projection.Law.Ev r → ℝ) → ℝ :=
+fun {r} f => ∫ (x : EuclideanSpace ℝ (Fin r)), f x ∂Projection.Law.gau 1
+def GaussianCenters.chi : {r : ℕ} → (Fin (r + 1) → Projection.Law.Ev r) → ℕ → ℝ :=
+fun {r} e => GaussianCenters.bow (GaussianCenters.crest e)
+def GaussianCenters.bow : {r : ℕ} → (Projection.Law.Ev r → ℝ) → ℕ → ℝ :=
+fun {r} f m => GaussianCenters.coef (fun x => f (WithLp.toLp 2 x)) m
+def GaussianCenters.agree : {r : ℕ} → (Projection.Law.Ev r → ℝ) → Projection.Law.Mt r → ℝ :=
+fun {r} f R =>
+  ∫ (g : EuclideanSpace ℝ (Fin r)),
+    (∫ (g' : EuclideanSpace ℝ (Fin r)), f (g + g') ∂Projection.Law.gau (1 - R)) ^ 2 ∂Projection.Law.gau R
+def GaussianCenters.crown : {r : ℕ} → (Fin (r + 1) → Projection.Law.Ev r) → ℝ :=
+fun {r} e => √↑r * GaussianCenters.width (GaussianCenters.chi e)
+def GaussianCenters.width : (ℕ → ℝ) → ℝ :=
+fun c => sInf (GaussianCenters.energy c '' {b | GaussianCenters.Good b})
+def GaussianCenters.energy : (ℕ → ℝ) → (ℝ → ℝ) → ℝ :=
+fun c b => 1 / 2 * ∫ (s : ℝ) in 0..1, GaussianCenters.ser (GaussianCenters.up (GaussianCenters.up c)) s * b s + (b s)⁻¹
+structure GaussianCenters.Good (b : ℝ → ℝ) : Prop
+number of parameters: 1
+parents:
+  GaussianCenters.Good.toAdm : GaussianCenters.Adm b
+fields:
+  GaussianCenters.Adm.cont : ContinuousOn b (Set.Icc 0 1)
+  GaussianCenters.Adm.anti : AntitoneOn b (Set.Icc 0 1)
+  GaussianCenters.Adm.conc : ConcaveOn ℝ (Set.Icc 0 1) b
+  GaussianCenters.Adm.nonneg : ∀ s ∈ Set.Icc 0 1, 0 ≤ b s
+  GaussianCenters.Adm.pos : ∀ s ∈ Set.Ico 0 1, 0 < b s
+  GaussianCenters.Good.recip : IntervalIntegrable (fun s => (b s)⁻¹) MeasureTheory.volume 0 1
+constructor:
+  GaussianCenters.Good.mk {b : ℝ → ℝ} (toAdm : GaussianCenters.Adm b)
+    (recip : IntervalIntegrable (fun s => (b s)⁻¹) MeasureTheory.volume 0 1) : GaussianCenters.Good b
+field notation resolution order:
+  GaussianCenters.Good, GaussianCenters.Adm
+structure GaussianCenters.Adm (b : ℝ → ℝ) : Prop
+number of parameters: 1
+fields:
+  GaussianCenters.Adm.cont : ContinuousOn b (Set.Icc 0 1)
+  GaussianCenters.Adm.anti : AntitoneOn b (Set.Icc 0 1)
+  GaussianCenters.Adm.conc : ConcaveOn ℝ (Set.Icc 0 1) b
+  GaussianCenters.Adm.nonneg : ∀ s ∈ Set.Icc 0 1, 0 ≤ b s
+  GaussianCenters.Adm.pos : ∀ s ∈ Set.Ico 0 1, 0 < b s
+constructor:
+  GaussianCenters.Adm.mk {b : ℝ → ℝ} (cont : ContinuousOn b (Set.Icc 0 1)) (anti : AntitoneOn b (Set.Icc 0 1))
+    (conc : ConcaveOn ℝ (Set.Icc 0 1) b) (nonneg : ∀ s ∈ Set.Icc 0 1, 0 ≤ b s) (pos : ∀ s ∈ Set.Ico 0 1, 0 < b s) :
+    GaussianCenters.Adm b
+def GaussianCenters.ser : (ℕ → ℝ) → ℝ → ℝ :=
+fun a s => ∑' (i : ℕ), a i * s ^ i
+def GaussianCenters.up : (ℕ → ℝ) → ℕ → ℝ :=
+fun a i => (↑i + 1) * a (i + 1)
+def GaussianCenters.sitescore : {n d r : ℕ} →
+  (Fin (r + 1) → Projection.Law.Ev r) → (Fin n → Fin d → ℝ) → (Fin (r + 1) → Projection.Law.Ev d) → ℝ :=
+fun {n d r} e X A =>
+  (GaussianCenters.value X A - GaussianCenters.mean (GaussianCenters.top e) ^ 2 / 2) /
+    (GaussianCenters.mean (GaussianCenters.top e) * √(↑d / ↑n))
+def GaussianCenters.framescore : {n d r : ℕ} →
+  (Fin (r + 1) → Projection.Law.Ev r) → (Fin n → Fin d → ℝ) → Projection.Gibbs.St d (Fin r) → ℝ :=
+fun {n d r} e X u =>
+  (√(↑n * ↑d))⁻¹ *
+    ∑ l,
+      (GaussianCenters.top e (WithLp.toLp 2 ((Projection.Gibbs.fr u).transpose.mulVec (X l))) -
+        GaussianCenters.mean (GaussianCenters.top e))
+def GaussianCenters.sites : {d r : ℕ} →
+  ℝ → (Fin (r + 1) → Projection.Law.Ev r) → Projection.Gibbs.St d (Fin r) → Fin (r + 1) → Projection.Law.Ev d :=
+fun {d r} a e u j => WithLp.toLp 2 (a • (Projection.Gibbs.fr u).mulVec (e j).ofLp)
+def GaussianCenters.Nearest : {d r : ℕ} →
+  (Fin (r + 1) → Projection.Law.Ev r) → (Fin (r + 1) → Projection.Law.Ev d) → Projection.Gibbs.St d (Fin r) → Prop :=
+fun {d r} e A u =>
+  ∀ (v : Projection.Gibbs.St d (Fin r)),
+    ∑ j, ‖A j - GaussianCenters.sites (GaussianCenters.mean (GaussianCenters.top e)) e u j‖ ^ 2 ≤
+      ∑ j, ‖A j - GaussianCenters.sites (GaussianCenters.mean (GaussianCenters.top e)) e v j‖ ^ 2
+def GaussianCenters.xi : {r : ℕ} → (Projection.Law.Ev r → ℝ) → Projection.Law.Mt r → ℝ :=
+fun {r} f R =>
+  ProbabilityTheory.covariance (fun z => f (GaussianCenters.left z)) (fun z => f (GaussianCenters.right z))
+    (GaussianCenters.coupled R)
+def GaussianCenters.coupled : {r : ℕ} →
+  Projection.Law.Mt r → MeasureTheory.Measure (EuclideanSpace ℝ (Fin r ⊕ Fin r)) :=
+fun {r} R => ProbabilityTheory.multivariateGaussian 0 (Matrix.fromBlocks 1 R (Matrix.transpose R) 1)
+def GaussianCenters.left : {r : ℕ} → EuclideanSpace ℝ (Fin r ⊕ Fin r) → Projection.Law.Ev r :=
+fun {r} z => WithLp.toLp 2 fun i => z.ofLp (Sum.inl i)
+def GaussianCenters.right : {r : ℕ} → EuclideanSpace ℝ (Fin r ⊕ Fin r) → Projection.Law.Ev r :=
+fun {r} z => WithLp.toLp 2 fun i => z.ofLp (Sum.inr i)
+def GaussianCenters.xicov : {r : ℕ} →
+  (Fin (r + 1) → Projection.Law.Ev r) → {d : ℕ} → Projection.Gibbs.St d (Fin r) → Projection.Gibbs.St d (Fin r) → ℝ :=
+fun {r} e {d} u v =>
+  GaussianCenters.xi (GaussianCenters.top e) ((Projection.Gibbs.fr u).transpose * Projection.Gibbs.fr v)
+structure GaussianCenters.GaussField.{u_1, u_2} {T : Type u_1} {Ω : Type u_2} [TopologicalSpace T] [MeasurableSpace Ω]
+  (Z : T → Ω → ℝ) (P : MeasureTheory.Measure Ω) (c : T → T → ℝ) : Prop
+number of parameters: 7
+fields:
+  GaussianCenters.GaussField.gaussian : ProbabilityTheory.IsGaussianProcess Z P
+  GaussianCenters.GaussField.path : ∀ (ω : Ω), Continuous fun t => Z t ω
+  GaussianCenters.GaussField.cen : ∀ (t : T), ∫ (ω : Ω), Z t ω ∂P = 0
+  GaussianCenters.GaussField.cov : ∀ (s t : T), ∫ (ω : Ω), Z s ω * Z t ω ∂P = c s t
+constructor:
+  GaussianCenters.GaussField.mk.{u_1, u_2} {T : Type u_1} {Ω : Type u_2} [TopologicalSpace T] [MeasurableSpace Ω]
+    {Z : T → Ω → ℝ} {P : MeasureTheory.Measure Ω} {c : T → T → ℝ} (gaussian : ProbabilityTheory.IsGaussianProcess Z P)
+    (path : ∀ (ω : Ω), Continuous fun t => Z t ω) (cen : ∀ (t : T), ∫ (ω : Ω), Z t ω ∂P = 0)
+    (cov : ∀ (s t : T), ∫ (ω : Ω), Z s ω * Z t ω ∂P = c s t) : GaussianCenters.GaussField Z P c
+structure GaussianCenters.MarkField.{u_1} {r : ℕ} {Ω : Type u_1} [MeasurableSpace Ω]
+  (e : Fin (r + 1) → Projection.Law.Ev r) {d : ℕ} (Z : Projection.Gibbs.St d (Fin r) → Ω → ℝ)
+  (G : Ω → Fin d → Fin r → ℝ) (P : MeasureTheory.Measure Ω) : Prop
+number of parameters: 8
+fields:
+  GaussianCenters.MarkField.field : GaussianCenters.GaussField Z P (GaussianCenters.xicov e)
+  GaussianCenters.MarkField.normal : ProbabilityTheory.HasLaw G
+      (MeasureTheory.Measure.pi fun x => Projection.Gibbs.gauss (Fin r)) P
+  GaussianCenters.MarkField.indep : ProbabilityTheory.IndepFun (fun ω u => Z u ω) G P
+constructor:
+  GaussianCenters.MarkField.mk.{u_1} {r : ℕ} {Ω : Type u_1} [MeasurableSpace Ω] {e : Fin (r + 1) → Projection.Law.Ev r}
+    {d : ℕ} {Z : Projection.Gibbs.St d (Fin r) → Ω → ℝ} {G : Ω → Fin d → Fin r → ℝ} {P : MeasureTheory.Measure Ω}
+    (field : GaussianCenters.GaussField Z P (GaussianCenters.xicov e))
+    (normal : ProbabilityTheory.HasLaw G (MeasureTheory.Measure.pi fun x => Projection.Gibbs.gauss (Fin r)) P)
+    (indep : ProbabilityTheory.IndepFun (fun ω u => Z u ω) G P) : GaussianCenters.MarkField e Z G P
+def GaussianCenters.withlin.{u_1} : {r : ℕ} →
+  {Ω : Type u_1} →
+    {d : ℕ} →
+      (Projection.Gibbs.St d (Fin r) → Ω → ℝ) →
+        (Ω → Fin d → Fin r → ℝ) → Projection.Law.Mt r → Projection.Gibbs.St d (Fin r) → Ω → ℝ :=
+fun {r} {Ω} {d} Z G L u ω => Z u ω + ∑ i, ∑ j, (Matrix.of (G ω) * CFC.sqrt L) i j * Projection.Gibbs.fr u i j
+structure GaussianCenters.Tags {r : ℕ} {Y : Type} [MeasurableSpace Y] (ν : MeasureTheory.Measure Y)
+  (w : Y → Projection.Law.Ev r) (W : ℝ) : Prop
+number of parameters: 6
+fields:
+  GaussianCenters.Tags.meas : Measurable w
+  GaussianCenters.Tags.le : ∀ (y : Y), ‖w y‖ ≤ W
+  GaussianCenters.Tags.cen : ∫ (y : Y), w y ∂ν = 0
+constructor:
+  GaussianCenters.Tags.mk {r : ℕ} {Y : Type} [MeasurableSpace Y] {ν : MeasureTheory.Measure Y}
+    {w : Y → Projection.Law.Ev r} {W : ℝ} (meas : Measurable w) (le : ∀ (y : Y), ‖w y‖ ≤ W)
+    (cen : ∫ (y : Y), w y ∂ν = 0) : GaussianCenters.Tags ν w W
+def GaussianCenters.marks : {r : ℕ} →
+  {Y : Type} → [inst : MeasurableSpace Y] → MeasureTheory.Measure Y → (Y → Projection.Law.Ev r) → Projection.Law.Mt r :=
+fun {r} {Y} [MeasurableSpace Y] ν w i j => ∫ (y : Y), (w y).ofLp i * (w y).ofLp j ∂ν
+@[reducible] def GaussianCenters.rowlaw : {Y : Type} →
+  [inst : MeasurableSpace Y] → MeasureTheory.Measure Y → (n d : ℕ) → MeasureTheory.Measure (Fin n → Y × (Fin d → ℝ)) :=
+fun {Y} [MeasurableSpace Y] ν n d => MeasureTheory.Measure.pi fun x => ν.prod (Projection.Gibbs.gauss (Fin d))
+def GaussianCenters.forecast : {r : ℕ} →
+  (Fin (r + 1) → Projection.Law.Ev r) → Projection.Law.Mt r → Projection.Law.Mt r :=
+fun {r} e R a b =>
+  ∫ (x : EuclideanSpace ℝ (Fin r)),
+    (GaussianCenters.look e R x).ofLp a * (GaussianCenters.look e R x).ofLp b ∂Projection.Law.gau R
+def GaussianCenters.look : {r : ℕ} →
+  (Fin (r + 1) → Projection.Law.Ev r) → Projection.Law.Mt r → Projection.Law.Ev r → Projection.Law.Ev r :=
+fun {r} e R x => ∫ (g : EuclideanSpace ℝ (Fin r)), GaussianCenters.win e (x + g) ∂Projection.Law.gau (1 - R)
+def GaussianCenters.win : {r : ℕ} → (Fin (r + 1) → Projection.Law.Ev r) → Projection.Law.Ev r → Projection.Law.Ev r :=
+fun {r} e x => ∑ i, {x | GaussianCenters.First e i x}.indicator (fun x => e i) x
+def GaussianCenters.clue : {r : ℕ} → (Fin (r + 1) → Projection.Law.Ev r) → Projection.Law.Mt r → ℝ :=
+fun {r} e R => Matrix.trace (GaussianCenters.forecast e R)
+structure GaussianCenters.Feasible {r : ℕ} (e : Fin (r + 1) → Projection.Law.Ev r) (p : ℕ) (L : Projection.Law.Mt r)
+  (v z : ℕ → Projection.Law.Ev r) : Prop
+number of parameters: 6
+fields:
+  GaussianCenters.Feasible.frame : GaussianCenters.gram v (Finset.range p) = 1
+  GaussianCenters.Feasible.predict : ∀ j < p,
+      GaussianCenters.gram z (Finset.range (j + 1)) ≤
+        GaussianCenters.forecast e (GaussianCenters.gram v (Finset.range j)) + L
+constructor:
+  GaussianCenters.Feasible.mk {r : ℕ} {e : Fin (r + 1) → Projection.Law.Ev r} {p : ℕ} {L : Projection.Law.Mt r}
+    {v z : ℕ → Projection.Law.Ev r} (frame : GaussianCenters.gram v (Finset.range p) = 1)
+    (predict :
+      ∀ j < p,
+        GaussianCenters.gram z (Finset.range (j + 1)) ≤
+          GaussianCenters.forecast e (GaussianCenters.gram v (Finset.range j)) + L) :
+    GaussianCenters.Feasible e p L v z
+def GaussianCenters.gram : {r : ℕ} → (ℕ → Projection.Law.Ev r) → Finset ℕ → Projection.Law.Mt r :=
+fun {r} v K => ∑ k ∈ K, Matrix.vecMulVec (v k).ofLp (v k).ofLp
+def GaussianCenters.tale : {r : ℕ} → ℕ → (ℕ → Projection.Law.Ev r) → (ℕ → Projection.Law.Ev r) → ℝ :=
+fun {r} p v z => ∑ j ∈ Finset.range p, inner ℝ (v j) (z j)
+def GaussianCenters.Procedure.frameval.{u_1} : {n d r : ℕ} →
+  {Ω : Type u_1} →
+    [inst : MeasurableSpace Ω] →
+      GaussianCenters.Procedure Ω n d (Matrix (Fin d) (Fin r) ℝ) →
+        ℕ → (Fin (r + 1) → Projection.Law.Ev r) → Ω × Matrix (Fin n) (Fin d) ℝ → ℝ :=
+fun {n d r} {Ω} [MeasurableSpace Ω] P T e p =>
+  (√(↑n * ↑d))⁻¹ * ∑ l, (GaussianCenters.top e (P.image T p l) - GaussianCenters.mean (GaussianCenters.top e))
+def GaussianCenters.Procedure.image.{u_1} : {n d r : ℕ} →
+  {Ω : Type u_1} →
+    [inst : MeasurableSpace Ω] →
+      GaussianCenters.Procedure Ω n d (Matrix (Fin d) (Fin r) ℝ) →
+        ℕ → Ω × Matrix (Fin n) (Fin d) ℝ → Fin n → Projection.Law.Ev r :=
+fun {n d r} {Ω} [MeasurableSpace Ω] P T p l => WithLp.toLp 2 ((P.result T p.1 p.2).transpose.mulVec (p.2 l))
+def GaussianCenters.Procedure.vees.{u_1} : {n d r : ℕ} →
+  {Ω : Type u_1} →
+    [inst : MeasurableSpace Ω] →
+      GaussianCenters.Procedure Ω n d (Matrix (Fin d) (Fin r) ℝ) →
+        ℕ → Ω × Matrix (Fin n) (Fin d) ℝ → ℕ → Projection.Law.Ev r :=
+fun {n d r} {Ω} [MeasurableSpace Ω] P T p k =>
+  WithLp.toLp 2 ((P.result T p.1 p.2).transpose.mulVec (GaussianCenters.Expose.right' (P.machine T p.1) p.2 k))
+def GaussianCenters.Procedure.zees.{u_1} : {n d r : ℕ} →
+  {Ω : Type u_1} →
+    [inst : MeasurableSpace Ω] →
+      GaussianCenters.Procedure Ω n d (Matrix (Fin d) (Fin r) ℝ) →
+        ℕ → (Fin (r + 1) → Projection.Law.Ev r) → Ω × Matrix (Fin n) (Fin d) ℝ → ℕ → Projection.Law.Ev r :=
+fun {n d r} {Ω} [MeasurableSpace Ω] P T e p k => GaussianCenters.tie e (P.lefts T p) (P.image T p) k
+structure GaussianCenters.Seeds.{u_1} {r : ℕ} {Y : Type u_1} [MeasurableSpace Y] (ν : MeasureTheory.Measure Y)
+  (w : Y → Projection.Law.Ev r) (N : Y → ℕ → ℝ) (L : Projection.Law.Mt r) (B : ℝ) : Prop
+number of parameters: 8
+fields:
+  GaussianCenters.Seeds.mw : Measurable w
+  GaussianCenters.Seeds.mN : ∀ (j : ℕ), Measurable fun y => N y j
+  GaussianCenters.Seeds.bw : ∀ (y : Y), ‖w y‖ ≤ B
+  GaussianCenters.Seeds.sN : ∀ (y : Y) (j : ℕ), N y j ^ 2 = 1
+  GaussianCenters.Seeds.cen : ∀ (a : Projection.Law.Ev r), ∫ (y : Y), inner ℝ a (w y) ∂ν = 0
+  GaussianCenters.Seeds.cov : ∀ (a b : Projection.Law.Ev r),
+      ∫ (y : Y), inner ℝ a (w y) * inner ℝ b (w y) ∂ν = a.ofLp ⬝ᵥ Matrix.mulVec L b.ofLp
+  GaussianCenters.Seeds.flip : ∀ (j : ℕ),
+      ∃ τ,
+        MeasureTheory.MeasurePreserving τ ν ν ∧
+          (∀ (y : Y), w (τ y) = w y) ∧ (∀ (y : Y) (i : ℕ), i ≠ j → N (τ y) i = N y i) ∧ ∀ (y : Y), N (τ y) j = -N y j
+constructor:
+  GaussianCenters.Seeds.mk.{u_1} {r : ℕ} {Y : Type u_1} [MeasurableSpace Y] {ν : MeasureTheory.Measure Y}
+    {w : Y → Projection.Law.Ev r} {N : Y → ℕ → ℝ} {L : Projection.Law.Mt r} {B : ℝ} (mw : Measurable w)
+    (mN : ∀ (j : ℕ), Measurable fun y => N y j) (bw : ∀ (y : Y), ‖w y‖ ≤ B) (sN : ∀ (y : Y) (j : ℕ), N y j ^ 2 = 1)
+    (cen : ∀ (a : Projection.Law.Ev r), ∫ (y : Y), inner ℝ a (w y) ∂ν = 0)
+    (cov :
+      ∀ (a b : Projection.Law.Ev r), ∫ (y : Y), inner ℝ a (w y) * inner ℝ b (w y) ∂ν = a.ofLp ⬝ᵥ Matrix.mulVec L b.ofLp)
+    (flip :
+      ∀ (j : ℕ),
+        ∃ τ,
+          MeasureTheory.MeasurePreserving τ ν ν ∧
+            (∀ (y : Y), w (τ y) = w y) ∧
+              (∀ (y : Y) (i : ℕ), i ≠ j → N (τ y) i = N y i) ∧ ∀ (y : Y), N (τ y) j = -N y j) :
+    GaussianCenters.Seeds ν w N L B
+def GaussianCenters.scored.{u_1} : {n d r : ℕ} →
+  {Y : Type u_1} →
+    (Fin (r + 1) → Projection.Law.Ev r) →
+      (Y → Projection.Law.Ev r) → (Fin n → Y) → (Fin n → Fin d → ℝ) → Matrix (Fin d) (Fin r) ℝ → ℝ :=
+fun {n d r} {Y} e w ω X Q =>
+  (√(↑n * ↑d))⁻¹ *
+    ∑ l,
+      (GaussianCenters.top e (WithLp.toLp 2 (Q.transpose.mulVec (X l))) +
+          inner ℝ (w (ω l)) (WithLp.toLp 2 (Q.transpose.mulVec (X l))) -
+        GaussianCenters.mean (GaussianCenters.top e))
+structure GaussianCenters.Optimal (c : ℕ → ℝ) (P : ℝ → ℝ) : Prop
+number of parameters: 2
+parents:
+  GaussianCenters.Optimal.toGood : GaussianCenters.Good P
+fields:
+  GaussianCenters.Adm.cont : ContinuousOn P (Set.Icc 0 1)
+  GaussianCenters.Adm.anti : AntitoneOn P (Set.Icc 0 1)
+  GaussianCenters.Adm.conc : ConcaveOn ℝ (Set.Icc 0 1) P
+  GaussianCenters.Adm.nonneg : ∀ s ∈ Set.Icc 0 1, 0 ≤ P s
+  GaussianCenters.Adm.pos : ∀ s ∈ Set.Ico 0 1, 0 < P s
+  GaussianCenters.Good.recip : IntervalIntegrable (fun s => (P s)⁻¹) MeasureTheory.volume 0 1
+  GaussianCenters.Optimal.least : GaussianCenters.energy c P = GaussianCenters.width c
+constructor:
+  GaussianCenters.Optimal.mk {c : ℕ → ℝ} {P : ℝ → ℝ} (toGood : GaussianCenters.Good P)
+    (least : GaussianCenters.energy c P = GaussianCenters.width c) : GaussianCenters.Optimal c P
+field notation resolution order:
+  GaussianCenters.Optimal, GaussianCenters.Good, GaussianCenters.Adm
+def GaussianCenters.Costly : {r : ℕ} → (Fin (r + 1) → Projection.Law.Ev r) → Prop :=
+fun {r} e =>
+  ∃ δ > 0,
+    ∃ η > 0,
+      ∀ {Ω : ℕ → Type} [inst : (k : ℕ) → MeasurableSpace (Ω k)] (ρ : (k : ℕ) → MeasureTheory.Measure (Ω k))
+        [∀ (k : ℕ), MeasureTheory.IsProbabilityMeasure (ρ k)] {n d T : ℕ → ℕ}
+        (P : (k : ℕ) → GaussianCenters.Procedure (Ω k) (n k) (d k) (Fin (r + 1) → Projection.Law.Ev (d k))),
+        Filter.Tendsto d Filter.atTop Filter.atTop →
+          Filter.Tendsto (fun k => ↑(n k) / ↑(d k)) Filter.atTop Filter.atTop →
+            (∀ᶠ (k : ℕ) in Filter.atTop, ↑(T k) ≤ δ * ↑(d k)) →
+              Filter.Tendsto
+                (fun k =>
+                  ((ρ k).prod (GaussianCenters.datalaw (n k) (d k)))
+                    {p | GaussianCenters.crown e - η ≤ GaussianCenters.sitescore e p.2 ((P k).result (T k) p.1 p.2)})
+                Filter.atTop (nhds 0)
+def GaussianCenters.recipe : (ℕ → ℝ) → ℝ → ℝ :=
+fun c s => (√(GaussianCenters.ser (GaussianCenters.up (GaussianCenters.up c)) s))⁻¹
+def GaussianCenters.tiled : (r : ℕ) → (ℕ → ℝ) → ℕ → Projection.Law.Ev r :=
+fun r c k => c (k / r) • GaussianCenters.spot r k
+def GaussianCenters.stage : (ℕ → ℝ) → ℕ → ℕ → ℕ → ℝ :=
+fun c r m a =>
+  √((GaussianCenters.ser (GaussianCenters.up c) (↑a / ↑m) -
+        GaussianCenters.ser (GaussianCenters.up c) (↑(a - 1) / ↑m)) /
+      ↑r)
+def Projection.Gibbs.St : ℕ → (r : Type) → [DecidableEq r] → Type :=
+fun N r [DecidableEq r] => { U // (Matrix.of U).transpose * Matrix.of U = 1 }
+def Projection.Gibbs.fr : {N : ℕ} →
+  {r : Type} → [inst : DecidableEq r] → Projection.Gibbs.St N r → Matrix (Fin N) r ℝ :=
+fun {N} {r} [DecidableEq r] u => Matrix.of ↑u
+@[reducible] def Projection.Gibbs.gauss : (ι : Type) → [Fintype ι] → MeasureTheory.Measure (ι → ℝ) :=
+fun ι [Fintype ι] => MeasureTheory.Measure.pi fun x => ProbabilityTheory.gaussianReal 0 1
+@[reducible] def Projection.Law.gau : {r : ℕ} →
+  Matrix (Fin r) (Fin r) ℝ → MeasureTheory.Measure (EuclideanSpace ℝ (Fin r)) :=
+fun {r} a => ProbabilityTheory.multivariateGaussian 0 a
 def FiveCenters.gram.{u_1} : {E : Type u_1} → [inst : NormedAddCommGroup E] → [InnerProductSpace ℝ E] → E → E → ℝ :=
 fun {E} [NormedAddCommGroup E] [InnerProductSpace ℝ E] v x => inner ℝ v x ^ 2
 def FiveCenters.mass.{u_1} : {E : Type u_1} → [NormedAddCommGroup E] → (ℕ → E) → ℕ → ℝ :=

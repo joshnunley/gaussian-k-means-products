@@ -1,5 +1,7 @@
 # From program outputs to the paper and Lean
 
+These certificates belong to the numerical steps of the written proof in Section 8. The complete Lean proof in the namespace `GaussianCenters` does not use them. It proves the scalar tests for every number of centers in another way (see the [statement guide](SCOPE.md)). Below, Lean names are those of the separate reductions in the namespace `FiveCenters`.
+
 Run `python3 verify.py --numerical`. Add `--article /path/to/main.tex` to match [the table](cert/table.txt) to the TeX. There is no randomness and no grid of sampled values substituted for a uniform bound.
 
 ## Exact predicates

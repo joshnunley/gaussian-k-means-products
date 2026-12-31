@@ -1,175 +1,653 @@
-MODULE FiveBase 14
-CHECK FiveBase proof FiveCenters.gram_nonneg | propext Classical.choice Quot.sound
-CHECK FiveBase proof FiveCenters.prefix_step | propext Classical.choice Quot.sound
-CHECK FiveBase proof FiveCenters.split_gram | propext Classical.choice Quot.sound
-CHECK FiveBase proof FiveCenters.split_first | propext Classical.choice Quot.sound
-CHECK FiveBase proof FiveCenters.projection_price | propext Classical.choice Quot.sound
-CHECK FiveBase other FiveCenters.score | propext Classical.choice Quot.sound
-CHECK FiveBase other FiveCenters.mass | propext Classical.choice Quot.sound
-CHECK FiveBase proof FiveCenters.split_value | propext Classical.choice Quot.sound
-CHECK FiveBase other FiveCenters.gramSum | propext Classical.choice Quot.sound
-CHECK FiveBase proof FiveCenters.pair_scale | propext Classical.choice Quot.sound
-CHECK FiveBase proof FiveCenters.gram.eq_1 | propext Classical.choice Quot.sound
-CHECK FiveBase other FiveCenters.gram | propext Classical.choice Quot.sound
-CHECK FiveBase other FiveCenters.fits | propext Classical.choice Quot.sound
-CHECK FiveBase proof FiveCenters.gram_scale | propext Classical.choice Quot.sound
-MODULE FiveGeometry 9
-CHECK FiveGeometry proof FiveCenters.localization | propext Classical.choice Quot.sound
-CHECK FiveGeometry proof FiveCenters.assign_mean._simp_1_1 | propext Quot.sound
-CHECK FiveGeometry proof FiveCenters.assign_mean | propext Classical.choice Quot.sound
-CHECK FiveGeometry proof FiveCenters.expected_gain | propext Classical.choice Quot.sound
-CHECK FiveGeometry proof FiveCenters.face_gain | propext Classical.choice Quot.sound
-CHECK FiveGeometry proof FiveCenters.assign_mean._simp_1_2 | propext Quot.sound
-CHECK FiveGeometry proof FiveCenters.positive_curve | propext Classical.choice Quot.sound
-CHECK FiveGeometry proof FiveCenters.radius_bounds | propext Classical.choice Quot.sound
-CHECK FiveGeometry proof FiveCenters.winner_strip | propext Classical.choice Quot.sound
-MODULE FivePressure 4
-CHECK FivePressure proof FiveCenters.pressure_limit | propext Classical.choice Quot.sound
-CHECK FivePressure proof FiveCenters.diagonal_normalization | propext Classical.choice Quot.sound
-CHECK FivePressure proof FiveCenters.orbit_trace | propext Classical.choice Quot.sound
-CHECK FivePressure proof FiveCenters.pin_pressure | propext Classical.choice Quot.sound
-MODULE FiveSplit 5
-CHECK FiveSplit proof FiveCenters.last_parameter | propext Classical.choice Quot.sound
-CHECK FiveSplit proof FiveCenters.improved_last | propext Classical.choice Quot.sound
-CHECK FiveSplit proof FiveCenters.split_gain | propext Classical.choice Quot.sound
-CHECK FiveSplit proof FiveCenters.half_angle | propext Classical.choice Quot.sound
-CHECK FiveSplit proof FiveCenters.linear_increment | propext Classical.choice Quot.sound
-MODULE FiveBoost 12
-CHECK FiveBoost proof FiveCenters.surcharge.eq_1 | propext Classical.choice Quot.sound
-CHECK FiveBoost other FiveCenters.surcharge | propext Classical.choice Quot.sound
-CHECK FiveBoost proof FiveCenters.gram_extra | propext Classical.choice Quot.sound
-CHECK FiveBoost proof FiveCenters.advance_fits | propext Classical.choice Quot.sound
-CHECK FiveBoost proof FiveCenters.score.eq_1 | propext Classical.choice Quot.sound
-CHECK FiveBoost proof FiveCenters.surcharge_nonneg | propext Classical.choice Quot.sound
-CHECK FiveBoost other FiveCenters.advance | propext Classical.choice Quot.sound
-CHECK FiveBoost proof FiveCenters.advance_score | propext Classical.choice Quot.sound
-CHECK FiveBoost proof FiveCenters.advance_bound | propext Classical.choice Quot.sound
-CHECK FiveBoost proof FiveCenters.gramSum.eq_1 | propext Classical.choice Quot.sound
-CHECK FiveBoost proof FiveCenters.advance.eq_1 | propext Classical.choice Quot.sound
-CHECK FiveBoost proof FiveCenters.mass.eq_1 | propext Classical.choice Quot.sound
-MODULE FiveGap 8
-CHECK FiveGap proof FiveCenters.choose_boost | propext Classical.choice Quot.sound
-CHECK FiveGap proof FiveCenters.survives_errors | propext Classical.choice Quot.sound
-CHECK FiveGap proof FiveCenters.deficit | propext Classical.choice Quot.sound
-CHECK FiveGap proof FiveCenters.charge_extra._simp_1_1 | propext Quot.sound
-CHECK FiveGap other FiveCenters.charge | propext Classical.choice Quot.sound
-CHECK FiveGap proof FiveCenters.charge_extra | propext Classical.choice Quot.sound
-CHECK FiveGap proof FiveCenters.uniform_gap | propext Classical.choice Quot.sound
-CHECK FiveGap proof FiveCenters.charge_gram | propext Classical.choice Quot.sound
-MODULE FiveMark 18
-CHECK FiveMark proof FiveCenters.complete.eq_1 | propext Classical.choice Quot.sound
-CHECK FiveMark proof FiveCenters.one_more_prediction | propext Classical.choice Quot.sound
-CHECK FiveMark proof FiveCenters.block_constraint | propext Classical.choice Quot.sound
-CHECK FiveMark proof FiveCenters.block_score | propext Classical.choice Quot.sound
-CHECK FiveMark proof FiveCenters.block_score._simp_1_2 | propext
-CHECK FiveMark proof FiveCenters.block_score._simp_1_7 | propext
-CHECK FiveMark proof FiveCenters.block_score._simp_1_4 | propext
-CHECK FiveMark proof FiveCenters.block_score._simp_1_6 | propext Classical.choice Quot.sound
-CHECK FiveMark proof FiveCenters.remove_old_orthogonal | propext Classical.choice Quot.sound
-CHECK FiveMark proof FiveCenters.complete_pair | propext Classical.choice Quot.sound
-CHECK FiveMark proof FiveCenters.complete_unit | propext Classical.choice Quot.sound
-CHECK FiveMark proof FiveCenters.remove_old | propext Classical.choice Quot.sound
-CHECK FiveMark proof FiveCenters.block_score._simp_1_1 | propext
-CHECK FiveMark other FiveCenters.complete | propext Classical.choice Quot.sound
-CHECK FiveMark proof FiveCenters.block_score._simp_1_5 | propext
-CHECK FiveMark proof FiveCenters.block_score._simp_1_3 | propext
-CHECK FiveMark proof FiveCenters.inverse_test | propext Classical.choice Quot.sound
-CHECK FiveMark proof FiveCenters.kernel_test | propext Classical.choice Quot.sound
-MODULE FiveTrace 13
-CHECK FiveTrace proof FiveCenters.gain_parameter | propext Classical.choice Quot.sound
-CHECK FiveTrace proof FiveCenters.degree_trace._simp_1_1 | propext Quot.sound
-CHECK FiveTrace proof FiveCenters.degree_trace._simp_1_5 | propext
-CHECK FiveTrace proof FiveCenters.degree_trace._simp_1_3 | propext
-CHECK FiveTrace proof FiveCenters.degree_trace._simp_1_8 | propext Classical.choice Quot.sound
-CHECK FiveTrace proof FiveCenters.degree_trace._simp_1_9 | propext
-CHECK FiveTrace proof FiveCenters.sum_trace | propext Classical.choice Quot.sound
-CHECK FiveTrace proof FiveCenters.filter_product | propext Classical.choice Quot.sound
-CHECK FiveTrace proof FiveCenters.degree_trace | propext Classical.choice Quot.sound
-CHECK FiveTrace proof FiveCenters.degree_trace._simp_1_6 | propext
-CHECK FiveTrace proof FiveCenters.degree_trace._simp_1_4 | propext
-CHECK FiveTrace proof FiveCenters.degree_trace._simp_1_2 | propext Quot.sound
-CHECK FiveTrace proof FiveCenters.degree_trace._simp_1_7 | propext
-MODULE FivePoint 5
-CHECK FivePoint proof FiveCenters.slope_sign | propext Classical.choice Quot.sound
-CHECK FivePoint proof FiveCenters.curve_contact | propext Classical.choice Quot.sound
-CHECK FivePoint proof FiveCenters.endpoint_affine | propext Classical.choice Quot.sound
-CHECK FivePoint proof FiveCenters.tail_cost | propext Classical.choice Quot.sound
-CHECK FivePoint proof FiveCenters.derivative_order | propext Classical.choice Quot.sound
-MODULE FiveTilt 15
-CHECK FiveTilt proof FiveCenters.ratio_step | propext Classical.choice Quot.sound
-CHECK FiveTilt proof FiveCenters.tensor_norm._simp_1_1 | propext
-CHECK FiveTilt proof FiveCenters.third_coefficient | propext Classical.choice Quot.sound
-CHECK FiveTilt proof FiveCenters.tensor_norm._simp_1_3 | propext
-CHECK FiveTilt proof FiveCenters.tensor_norm._simp_1_5 | propext
-CHECK FiveTilt proof FiveCenters.tilt_sum | propext Classical.choice Quot.sound
-CHECK FiveTilt proof FiveCenters.tilt_sum._simp_1_2 | propext Quot.sound
-CHECK FiveTilt proof FiveCenters.moment_ratio | propext Classical.choice Quot.sound
-CHECK FiveTilt proof FiveCenters.tensor_norm | propext Classical.choice Quot.sound
-CHECK FiveTilt proof FiveCenters.tensor_norm._simp_1_2 | propext
-CHECK FiveTilt proof FiveCenters.tensor_norm._simp_1_6 | propext Classical.choice Quot.sound
-CHECK FiveTilt proof FiveCenters.tensor_norm._simp_1_4 | propext
-CHECK FiveTilt proof FiveCenters.tensor_norm._simp_1_7 | propext
-CHECK FiveTilt proof FiveCenters.ratio_propagate | propext Classical.choice Quot.sound
-CHECK FiveTilt proof FiveCenters.tilt_sum._simp_1_1 | propext Quot.sound
-MODULE FiveAngle 23
-CHECK FiveAngle proof FiveCenters.enclose_increment | propext Classical.choice Quot.sound
-CHECK FiveAngle proof FiveCenters.chain_multiplier._simp_1_3 | propext
-CHECK FiveAngle proof FiveCenters.chain_multiplier._simp_1_5 | propext
-CHECK FiveAngle proof FiveCenters.chain_second._simp_1_5 | propext
-CHECK FiveAngle other FiveCenters.angleSign | propext Classical.choice Quot.sound
-CHECK FiveAngle proof FiveCenters.chain_second._simp_1_6 | propext Classical.choice Quot.sound
-CHECK FiveAngle proof FiveCenters.chain_second._simp_1_2 | propext
-CHECK FiveAngle proof FiveCenters.chain_second._simp_1_4 | propext
-CHECK FiveAngle proof FiveCenters.chain_second._simp_1_7 | propext
-CHECK FiveAngle proof FiveCenters.chain_multiplier | propext Classical.choice Quot.sound
-CHECK FiveAngle proof FiveCenters.chain_multiplier._simp_1_6 | propext Classical.choice Quot.sound
-CHECK FiveAngle proof FiveCenters.chain_multiplier._simp_1_2 | propext
-CHECK FiveAngle proof FiveCenters.chain_multiplier._simp_1_7 | propext
-CHECK FiveAngle proof FiveCenters.chain_multiplier._simp_1_4 | propext
-CHECK FiveAngle proof FiveCenters.angle_identity | propext Classical.choice Quot.sound
-CHECK FiveAngle proof FiveCenters.reciprocal_test | propext Classical.choice Quot.sound
-CHECK FiveAngle proof FiveCenters.chain_second | propext Classical.choice Quot.sound
-CHECK FiveAngle proof FiveCenters.angleSign._proof_1 | propext
-CHECK FiveAngle proof FiveCenters.angle_positive | propext Classical.choice Quot.sound
-CHECK FiveAngle proof FiveCenters.chain_second._simp_1_3 | propext
-CHECK FiveAngle proof FiveCenters.angleSign._proof_2 | propext
-CHECK FiveAngle proof FiveCenters.chain_second._simp_1_1 | propext
-CHECK FiveAngle proof FiveCenters.chain_multiplier._simp_1_1 | propext
-MODULE FiveContact 10
-CHECK FiveContact proof FiveCenters.ratio_obstruction | propext Classical.choice Quot.sound
-CHECK FiveContact proof FiveCenters.initial_defect | propext Classical.choice Quot.sound
-CHECK FiveContact proof FiveCenters.initial_comparison | propext Classical.choice Quot.sound
-CHECK FiveContact proof FiveCenters.chord_obstacle | propext Classical.choice Quot.sound
-CHECK FiveContact proof FiveCenters.tangent_bound | propext Classical.choice Quot.sound
-CHECK FiveContact proof FiveCenters.obstacle_tail | propext Classical.choice Quot.sound
-CHECK FiveContact proof FiveCenters.no_contact | propext Classical.choice Quot.sound
-CHECK FiveContact proof FiveCenters.first_zero | propext Classical.choice Quot.sound
-CHECK FiveContact other FiveCenters.obstacle | propext Classical.choice Quot.sound
-CHECK FiveContact proof FiveCenters.large_obstruction | propext Classical.choice Quot.sound
-MODULE FiveSeries 4
-CHECK FiveSeries proof FiveCenters.low_terms_sum._simp_1_1 | propext Classical.choice Quot.sound
-CHECK FiveSeries proof FiveCenters.low_terms_sum | propext Classical.choice Quot.sound
-CHECK FiveSeries proof FiveCenters.series_obstruction | propext Classical.choice Quot.sound
-CHECK FiveSeries proof FiveCenters.endpoint_upper | propext Classical.choice Quot.sound
-MODULE FiveBernstein 13
-CHECK FiveBernstein proof FiveCenters.cell_positive | propext Classical.choice Quot.sound
-CHECK FiveBernstein proof FiveCenters.alternative_test | propext Classical.choice Quot.sound
-CHECK FiveBernstein proof FiveCenters.lowTerms._proof_1 | propext
-CHECK FiveBernstein proof FiveCenters.top_test | propext Classical.choice Quot.sound
-CHECK FiveBernstein other FiveCenters.geoPoly | propext Classical.choice Quot.sound
-CHECK FiveBernstein other FiveCenters.bern | propext Classical.choice Quot.sound
-CHECK FiveBernstein proof FiveCenters.clear_geometric | propext Classical.choice Quot.sound
-CHECK FiveBernstein proof FiveCenters.geometric_test | propext Classical.choice Quot.sound
-CHECK FiveBernstein proof FiveCenters.lowTerms._proof_2 | propext
-CHECK FiveBernstein proof FiveCenters.lowTerms._proof_3 | propext
-CHECK FiveBernstein proof FiveCenters.bern_lower | propext Classical.choice Quot.sound
-CHECK FiveBernstein other FiveCenters.lowTerms | propext Classical.choice Quot.sound
-CHECK FiveBernstein other FiveCenters.partialA | propext Classical.choice Quot.sound
-MODULE FiveCells 6
-CHECK FiveCells proof FiveCenters.alternative_cell | propext Classical.choice Quot.sound
-CHECK FiveCells proof FiveCenters.first_contact_impossible | propext Classical.choice Quot.sound
-CHECK FiveCells proof FiveCenters.positive_on_cell | propext Classical.choice Quot.sound
-CHECK FiveCells other FiveCenters.enclosed | propext Classical.choice Quot.sound
-CHECK FiveCells proof FiveCenters.top_cell | propext Classical.choice Quot.sound
-CHECK FiveCells proof FiveCenters.geometric_cell | propext Classical.choice Quot.sound
-PASS 15 modules, 159 entries, 159 distinct names, 143 theorem entries
+MODULE FiveBase 14 9
+MODULE FiveGeometry 9 9
+MODULE FivePressure 4 4
+MODULE FiveSplit 5 5
+MODULE FiveBoost 12 10
+MODULE FiveGap 8 7
+MODULE FiveMark 18 17
+MODULE FiveTrace 13 13
+MODULE FivePoint 5 5
+MODULE FiveTilt 15 15
+MODULE FiveAngle 23 22
+MODULE FiveContact 10 9
+MODULE FiveSeries 4 4
+MODULE FiveBernstein 13 9
+MODULE FiveCells 6 5
+MODULE FiveCover 44 31
+MODULE FiveModulus 9 9
+MODULE FiveSubg 12 6
+MODULE FiveHalf 32 24
+MODULE PursuitLogMean 50 29
+MODULE FiveTaylor 59 33
+MODULE PursuitGaussJensen 3 3
+MODULE PursuitGaussConc 20 18
+MODULE PursuitWass 44 25
+MODULE PursuitSoftCouple 9 8
+MODULE PursuitRetain 15 15
+MODULE PursuitTrimRows 13 11
+MODULE PursuitTrimCount 3 2
+MODULE PursuitTrimSelect 1 1
+MODULE PursuitTrimRefit 21 19
+MODULE PursuitTrimTail 10 10
+MODULE PursuitTrimming 11 10
+MODULE PursuitTrimFrames 19 16
+MODULE PursuitNet 3 3
+MODULE PursuitOpBound 34 32
+MODULE PursuitResponse 3 3
+MODULE PursuitRecoverScore 21 12
+MODULE PursuitTriangle 5 1
+MODULE PursuitTailProduct 5 5
+MODULE PursuitHeadIdentity 5 5
+MODULE PursuitOrderedEquation 9 5
+MODULE PursuitOrderedInverse 6 6
+MODULE PursuitThreeReplica 7 6
+MODULE PursuitRightLimits 4 3
+MODULE PursuitTangentInverse 2 2
+MODULE PursuitPriceOrder 6 6
+MODULE PursuitPriceEndpoint 4 4
+MODULE PursuitPriceCertificate 3 2
+MODULE PursuitPlateau 11 9
+MODULE PursuitPathBound 18 12
+MODULE PursuitTraceScore 8 7
+MODULE PursuitGenealogy 18 13
+MODULE PursuitTangent 31 15
+MODULE PursuitFrameDiv 23 19
+MODULE PursuitFrameAction 13 12
+MODULE PursuitFrameOrbit 7 6
+MODULE PursuitFrameHaar 11 5
+MODULE PursuitFrameBall 15 13
+MODULE PursuitCones 24 16
+MODULE PursuitAvg 22 19
+MODULE PursuitRecur 22 18
+MODULE PursuitGradient 5 5
+MODULE PursuitApproach 7 7
+MODULE PursuitLimits 40 31
+MODULE PursuitOpSure 7 7
+MODULE PursuitFeasible 27 19
+MODULE PursuitMarked 56 33
+MODULE PursuitShift 24 22
+MODULE PursuitSched 63 21
+MODULE PursuitPredict 63 45
+MODULE PursuitMerge 17 12
+MODULE PursuitQuad 22 21
+MODULE PursuitScale 43 36
+MODULE PursuitPerturb 23 20
+MODULE PursuitPush 17 15
+MODULE PursuitControl 29 22
+MODULE PursuitCompare 48 45
+MODULE PursuitFit 40 36
+MODULE PursuitLogDet 11 11
+MODULE PursuitPathCost 48 45
+MODULE PursuitPathSched 40 37
+MODULE PursuitCostPass 56 53
+MODULE PursuitCool 79 63
+MODULE PursuitCooled 22 19
+MODULE FivePath 39 23
+MODULE PursuitSkew 37 19
+MODULE PursuitFieldMake 59 52
+MODULE PursuitTilt 10 8
+MODULE PursuitMarkStep 25 15
+MODULE PursuitPoissonTilt 10 7
+MODULE PursuitPoissonLaw 14 6
+MODULE PursuitPointCounts 11 9
+MODULE PursuitRanked 8 6
+MODULE PursuitRankedLaw 5 3
+MODULE PursuitBranchLaw 16 9
+MODULE PursuitBranchLog 6 3
+MODULE PursuitSortPoints 12 9
+MODULE PursuitBranch 3 3
+MODULE PursuitCampbell 13 13
+MODULE PursuitPoissonEmpty 4 4
+MODULE PursuitPoissonMoment 6 5
+MODULE PursuitFractionalMass 3 3
+MODULE PursuitMassLog 3 3
+MODULE PursuitMassSquare 3 3
+MODULE PursuitChildTransport 10 6
+MODULE PursuitOneSorter 22 8
+MODULE PursuitRecursiveStep 22 9
+MODULE PursuitAncestor 5 4
+MODULE PursuitCascadeLevel 3 3
+MODULE PursuitTreeMass 16 10
+MODULE PursuitCascadeFamily 77 36
+MODULE PursuitCascadeBuild 13 10
+MODULE PursuitCascadeRoot 14 9
+MODULE PursuitReplica 37 18
+MODULE PursuitShared 80 37
+MODULE PursuitFresh 15 9
+MODULE PursuitGaussianTest 80 36
+MODULE PursuitLinearGaussian 15 14
+MODULE PursuitConditional 31 12
+MODULE PursuitRowCovariance 16 11
+MODULE PursuitInsertion 30 12
+MODULE PursuitCascadeValue 35 12
+MODULE PursuitLeafScore 25 10
+MODULE PursuitLeafTree 34 14
+MODULE PursuitLeafFlatten 4 4
+MODULE PursuitLeafLaw 34 17
+MODULE PursuitLeafDraw 19 6
+MODULE PursuitLeafDisorder 19 6
+MODULE PursuitLeafSystem 55 22
+MODULE PursuitLeafValue 9 7
+MODULE PursuitLeafLimit 8 6
+MODULE PursuitMatching 5 4
+MODULE PursuitLeafOrder 21 10
+MODULE PursuitLeafPermutation 10 8
+MODULE PursuitLeafAncestry 3 3
+MODULE PursuitLeafDensity 5 4
+MODULE PursuitRankWindow 6 3
+MODULE PursuitRankSingle 11 8
+MODULE PursuitRankAction 5 3
+MODULE PursuitSignScore 16 12
+MODULE PursuitSignCoins 18 13
+MODULE PursuitRankSeed 9 6
+MODULE PursuitRankRotate 12 6
+MODULE PursuitRankProduct 23 9
+MODULE PursuitRankKernel 4 3
+MODULE PursuitRankBuild 4 4
+MODULE PursuitRankSeparate 4 3
+MODULE PursuitRenewal 12 10
+MODULE PursuitArrival 25 21
+MODULE PursuitCounts 28 23
+MODULE PursuitPoissonExist 17 14
+MODULE PursuitPairRule 12 6
+MODULE PursuitSplitRow 50 22
+MODULE PursuitClockLaw 20 11
+MODULE PursuitClockMaximum 20 8
+MODULE PursuitClockBoxes 5 4
+MODULE PursuitClockGG 13 5
+MODULE PursuitSignEdges 7 6
+MODULE PursuitSignNodes 29 14
+MODULE PursuitSignSeeds 14 8
+MODULE PursuitSignTree 67 27
+MODULE PursuitSignDerivative 2 2
+MODULE PursuitSignTrial 7 4
+MODULE PursuitSignRule 6 5
+MODULE PursuitLeafNormalize 11 10
+MODULE PursuitLeafConditional 8 4
+MODULE PursuitLeafSamples 5 4
+MODULE PursuitDensityCopies 2 2
+MODULE PursuitLeafReadout 8 4
+MODULE PursuitLeafAnnealed 5 3
+MODULE PursuitLeafMarginal 5 4
+MODULE PursuitSignDensity 10 9
+MODULE PursuitSignPaths 10 5
+MODULE PursuitSignAttachment 30 10
+MODULE PursuitColorShape 107 34
+MODULE PursuitColorBias 7 6
+MODULE PursuitColorBelow 10 9
+MODULE PursuitColorSplit 8 5
+MODULE PursuitColorRun 23 9
+MODULE PursuitSignExchange 5 3
+MODULE PursuitClockMap 3 1
+MODULE PursuitClockQuantile 31 15
+MODULE PursuitClockRange 2 2
+MODULE PursuitClockLift 22 9
+MODULE PursuitClockSupport 5 4
+MODULE PursuitClockScalar 1 1
+MODULE PursuitClockMatrix 10 5
+MODULE PursuitClockOrder 19 10
+MODULE PursuitPressurePair 16 11
+MODULE PursuitPriceSquare 8 8
+MODULE PursuitPricePrimitive 6 6
+MODULE PursuitPriceCurve 16 13
+MODULE PursuitPriceResidual 24 17
+MODULE PursuitPriceComparison 7 7
+MODULE PursuitPriceZero 3 3
+MODULE PursuitPriceInjective 9 9
+MODULE PursuitPriceStrict 3 3
+MODULE PursuitTrialSupport 6 3
+MODULE PursuitPriceTrial 4 3
+MODULE PursuitPressureLimits 8 7
+MODULE PursuitInterpolation 40 21
+MODULE PursuitGrid 13 10
+MODULE PursuitPathQuantile 3 3
+MODULE PursuitClockPath 27 13
+MODULE PursuitClockDecode 9 6
+MODULE PursuitClockSync 11 8
+MODULE PursuitClockRefine 12 6
+MODULE PursuitClockArray 64 26
+MODULE PursuitSignClock 7 6
+MODULE PursuitSignLayout 32 13
+MODULE PursuitLeafInvariant 8 3
+MODULE PursuitPosterior 11 7
+MODULE PursuitPathIdentify 5 4
+MODULE PursuitDepthComparison 3 3
+MODULE PursuitDeletion 26 8
+MODULE PursuitClockBare 26 10
+MODULE PursuitClockReadout 21 7
+MODULE PursuitClockCompare 32 10
+MODULE PursuitClockDelete 25 9
+MODULE PursuitSignGrid 55 22
+MODULE PursuitColorModel 9 6
+MODULE PursuitColorCut 13 10
+MODULE PursuitColorSchedule 17 6
+MODULE PursuitColorGrid 14 8
+MODULE PursuitColorCanonical 3 1
+MODULE PursuitRankSource 25 21
+MODULE PursuitFieldCloud 45 24
+MODULE PursuitWeakEquation 15 10
+MODULE PursuitWeakRule 4 4
+MODULE PursuitWeakSupport 9 7
+MODULE PursuitWeakEdges 4 4
+MODULE PursuitWeakGrid 12 9
+MODULE PursuitClockTerm 4 3
+MODULE PursuitClockTangent 25 11
+MODULE PursuitClockThree 6 3
+MODULE PursuitClockEnd 1 1
+MODULE PursuitClockBound 25 12
+MODULE PursuitSignBridge 31 10
+MODULE PursuitWeakClock 8 5
+MODULE PursuitColorBridge 26 9
+MODULE PursuitPathMix 2 2
+MODULE PursuitPathLaw 25 9
+MODULE PursuitPathBranch 8 5
+MODULE PursuitPathNode 7 5
+MODULE PursuitBranches 52 33
+MODULE PursuitBranchComp 21 21
+MODULE PursuitGrove 29 18
+MODULE PursuitBush 116 79
+MODULE PursuitBushLaw 35 29
+MODULE PursuitSway 33 16
+MODULE PursuitTreeField 21 11
+MODULE PursuitGaussTilt 8 7
+MODULE PursuitSwayMean 14 11
+MODULE PursuitBranchAdd 18 17
+MODULE PursuitGroveBoth 9 9
+MODULE PursuitBushPush 7 6
+MODULE PursuitRowSteady 8 7
+MODULE PursuitRootSteady 8 7
+MODULE PursuitEnergy 52 31
+MODULE PursuitReplicas 20 17
+MODULE PursuitFluct 18 11
+MODULE PursuitThermal 26 21
+MODULE PursuitThermostat 24 17
+MODULE PursuitProbe 62 41
+MODULE PursuitStir 62 37
+MODULE PursuitStirProbe 23 21
+MODULE PursuitKernels 30 21
+MODULE PursuitNewReplica 19 14
+MODULE PursuitDuplicate 79 62
+MODULE PursuitUltrametric 54 45
+MODULE PursuitBulk 83 54
+MODULE PursuitBulkLimit 19 16
+MODULE PursuitDrawn 36 19
+MODULE PursuitGram 22 17
+MODULE PursuitStirMiss 9 8
+MODULE PursuitStirArray 34 16
+MODULE PursuitStirDefect 13 10
+MODULE PursuitOneTree 11 11
+MODULE PursuitGramPoly 22 19
+MODULE PursuitStirMake 81 53
+MODULE PursuitGaussQuad 8 7
+MODULE PursuitQuadStep 11 10
+MODULE PursuitFrameUnique 19 18
+MODULE PursuitPriceDefect 10 8
+MODULE PursuitPriceReturn 13 13
+MODULE PursuitPriceCompact 2 2
+MODULE PursuitPolar 12 10
+MODULE PursuitBlend 97 63
+MODULE PursuitBlendPart 28 26
+MODULE PursuitBlendFlow 35 27
+MODULE PursuitBlendRise 19 15
+MODULE PursuitAverages 26 25
+MODULE PursuitSwap 34 25
+MODULE PursuitCoin 96 71
+MODULE PursuitLeafDraws 12 11
+MODULE PursuitTurned 31 21
+MODULE PursuitPairSplit 6 4
+MODULE PursuitMute 8 7
+MODULE PursuitRung 122 88
+MODULE PursuitRungTest 82 57
+MODULE PursuitRungFree 12 11
+MODULE PursuitSeries 85 47
+MODULE PursuitRig 74 37
+MODULE PursuitRigCore 36 29
+MODULE PursuitRungPush 18 14
+MODULE PursuitRigRow 47 35
+MODULE PursuitSeriesLimit 25 24
+MODULE PursuitSeriesTree 7 7
+MODULE PursuitTrack 23 16
+MODULE PursuitSeriesFit 16 12
+MODULE PursuitTrackAvg 12 6
+MODULE PursuitRigSeries 42 25
+MODULE PursuitSeriesFree 10 7
+MODULE PursuitTurnedAll 14 10
+MODULE PursuitCropSplit 5 4
+MODULE PursuitRungMany 5 5
+MODULE PursuitScene 68 37
+MODULE PursuitPlain 63 38
+MODULE PursuitPlainPart 8 5
+MODULE PursuitFrameIntegral 4 4
+MODULE PursuitPlainTurn 69 45
+MODULE PursuitSceneTurn 81 68
+MODULE PursuitSceneTangent 46 29
+MODULE PursuitSceneNear 38 34
+MODULE PursuitFrameField 16 15
+MODULE PursuitTightEvent 28 28
+MODULE PursuitQuadTree 3 3
+MODULE PursuitQuadLow 13 11
+MODULE PursuitBand 98 62
+MODULE PursuitHoistForm 10 8
+MODULE PursuitCubeLow 27 23
+MODULE PursuitSwing 105 70
+MODULE PursuitSwingRise 14 11
+MODULE PursuitSceneSwing 73 58
+MODULE PursuitSceneFlow 17 16
+MODULE PursuitHoist 153 107
+MODULE PursuitClimb 22 19
+MODULE PursuitTreeSwap 18 16
+MODULE PursuitOneMore 16 16
+MODULE PursuitLarger 48 43
+MODULE PursuitLargerLaw 15 15
+MODULE PursuitSummit 27 22
+MODULE PursuitSceneChord 9 8
+MODULE PursuitHelly 19 16
+MODULE PursuitLanesMono 9 8
+MODULE PursuitSheeted 14 12
+MODULE PursuitMarch 77 47
+MODULE PursuitSettle 12 11
+MODULE PursuitSettled 26 19
+MODULE PursuitMarchTrace 4 4
+MODULE PursuitMarchTangent 17 15
+MODULE PursuitMarchPair 2 2
+MODULE PursuitMarchSlope 19 18
+MODULE PursuitSceneSeries 11 10
+MODULE PursuitBandTest 16 15
+MODULE PursuitBandFlow 34 30
+MODULE PursuitHoistFlow 46 32
+MODULE PursuitKnob 17 12
+MODULE PursuitSceneFlat 34 27
+MODULE PursuitTwoSystems 12 11
+MODULE PursuitRaise 102 65
+MODULE PursuitRaiseEnds 45 35
+MODULE PursuitRaiseStep 15 12
+MODULE PursuitLoss 14 11
+MODULE PursuitPlan 74 46
+MODULE PursuitFloors 75 47
+MODULE PursuitTreeChain 12 10
+MODULE PursuitPriceCost 9 7
+MODULE PursuitTreeSum 33 27
+MODULE PursuitFieldValue 9 7
+MODULE PursuitFieldLimit 19 17
+MODULE PursuitStepPrice 33 27
+MODULE PursuitTreeGrid 15 13
+MODULE PursuitStepMatch 34 34
+MODULE PursuitPathTree 14 13
+MODULE PursuitSceneEnd 7 6
+MODULE PursuitSceneRows 8 5
+MODULE PursuitUpperBound 12 11
+MODULE PursuitCrown 97 71
+MODULE PursuitRowBlend 26 25
+MODULE PursuitSpinLow 24 22
+MODULE PursuitLowerPath 30 29
+MODULE PursuitRaiseLow 15 13
+MODULE PursuitGainLow 11 11
+MODULE PursuitLevMeas 9 8
+MODULE PursuitLowerBound 5 5
+MODULE PursuitFrameExist 9 9
+MODULE PursuitRowLimit 19 17
+MODULE PursuitSmoothPot 20 12
+MODULE PursuitLipLimit 14 9
+MODULE PursuitMassShift 22 20
+MODULE PursuitRegroup 42 22
+MODULE PursuitEqualSteps 61 51
+MODULE FiveCold 63 49
+MODULE FiveMerge 40 20
+MODULE PursuitRowSure 11 9
+MODULE PursuitWalk 39 20
+MODULE PursuitCtrl 3 3
+MODULE PursuitRecord 59 43
+MODULE PursuitPlans 21 16
+MODULE PursuitPlanLimit 10 9
+MODULE PursuitFlat 61 52
+MODULE PursuitFeed 21 19
+MODULE PursuitPick 4 4
+MODULE PursuitReach 29 23
+MODULE PursuitSeparate 17 15
+MODULE PursuitIsonormal 34 30
+MODULE PursuitExists 25 20
+MODULE PursuitCostform 58 38
+MODULE PursuitMarkedFormula 6 6
+MODULE PursuitTheoremOne 10 10
+MODULE PursuitOverlap 26 22
+MODULE PursuitTeacherLaw 11 6
+MODULE FivePress 9 7
+MODULE FiveMany 17 17
+MODULE FiveCurve 32 23
+MODULE FiveSimplex 27 21
+MODULE FiveMono 20 16
+MODULE FiveJoin 75 71
+MODULE FiveAmplitude 14 14
+MODULE FiveSlope 33 22
+MODULE FiveWave 19 16
+MODULE FiveTurn 22 21
+MODULE FiveSame 38 31
+MODULE FiveReg 29 23
+MODULE FiveFlat 39 37
+MODULE FiveScalar 27 25
+MODULE FiveIso 15 14
+MODULE FiveFloor 14 12
+MODULE FiveToll 20 19
+MODULE FiveWidth 39 25
+MODULE FiveLine 25 22
+MODULE FiveMeet 16 15
+MODULE FiveReach 20 20
+MODULE FiveTrunc 21 15
+MODULE FiveUncap 14 10
+MODULE FiveLoose 28 18
+MODULE AccessReveal 18 16
+MODULE AccessTail 19 18
+MODULE FiveRise 22 18
+MODULE FiveField 50 42
+MODULE FivePart 21 20
+MODULE FiveBig 20 17
+MODULE FiveFree 14 13
+MODULE FiveOpen 17 17
+MODULE FiveWhole 2 2
+MODULE FivePeak 30 24
+MODULE FiveCap 20 20
+MODULE FiveCentral 23 21
+MODULE FivePaths 29 22
+MODULE FiveNoise 17 16
+MODULE FiveGrown 13 12
+MODULE FiveExists 16 16
+MODULE FiveFixed 16 15
+MODULE FiveReplace 2 2
+MODULE FiveMarkup 14 13
+MODULE FiveTop 14 13
+MODULE AccessRegion 45 21
+MODULE AccessMicro 61 43
+MODULE AccessMachine 47 27
+MODULE AccessRun 26 17
+MODULE AccessPast 20 19
+MODULE AccessSums 16 16
+MODULE AccessNormal 11 11
+MODULE FiveTag 25 18
+MODULE FiveConc 31 26
+MODULE FiveShell 28 26
+MODULE RigidInverse 62 32
+MODULE RigidGaussianLine 19 11
+MODULE RigidGaussianTransport 9 9
+MODULE RigidGaussianProduct 30 18
+MODULE RigidGaussianTensor 5 4
+MODULE RigidGaussianAmbient 15 12
+MODULE RigidGaussianApproximation 12 9
+MODULE RigidGaussianCuts 12 10
+MODULE RigidGaussianQuantiles 6 6
+MODULE RigidGaussianSeparation 11 11
+MODULE RigidGaussianParts 1 1
+MODULE RigidGaussianEquality 4 4
+MODULE RigidSimplex 8 8
+MODULE RigidPatch 15 9
+MODULE RigidTangent 4 3
+MODULE RigidTieCylinders 16 12
+MODULE RigidTieContent 10 7
+MODULE RigidNormalExchange 9 8
+MODULE RigidPlaneDensity 20 15
+MODULE RigidDisintegration 5 5
+MODULE RigidTieNormals 9 8
+MODULE RigidTieContinuity 5 5
+MODULE RigidWinCells 18 15
+MODULE RigidGaussianExpectation 11 11
+MODULE RigidSoftStep 20 18
+MODULE RigidSoftProduct 16 13
+MODULE RigidStripComparison 14 10
+MODULE RigidCellMoments 13 12
+MODULE RigidCellPartition 11 10
+MODULE RigidSoftSections 22 18
+MODULE RigidGaussianChord 2 2
+MODULE RigidSoftChord 7 6
+MODULE RigidSoftDerivative 17 13
+MODULE RigidPlaneEstimates 25 22
+MODULE RigidSoftDensity 20 17
+MODULE RigidFaceDeficit 108 57
+MODULE RigidFromDensities 67 35
+MODULE RigidSmoothAxis 24 23
+MODULE RigidStripDerivative 8 7
+MODULE RigidSectionsEqual 5 5
+MODULE RigidTrueProfiles 12 11
+MODULE RigidTrueLimits 4 4
+MODULE RigidHalfComparison 8 7
+MODULE RigidSupportingSlopes 3 3
+MODULE RigidSmoothedMass 8 6
+MODULE RigidSmoothedEvents 10 8
+MODULE RigidCorrectedMoments 12 12
+MODULE RigidSmoothSegment 12 10
+MODULE RigidPairTests 14 13
+MODULE RigidLiftLimit 72 35
+MODULE RigidRigidity 45 17
+MODULE RigidGaussianLayers 39 23
+MODULE RigidGaussianRigidity 23 20
+MODULE RigidShiftedZones 11 8
+MODULE RigidGaussianObjective 18 14
+MODULE RigidCompactSites 11 9
+MODULE RigidCompactObjective 11 9
+MODULE RigidGaussianExistence 3 3
+MODULE RigidBellMoments 7 7
+MODULE RigidGaussianDistortion 12 10
+MODULE RigidGramSymmetry 5 5
+MODULE RigidGramTransfer 8 8
+MODULE RigidRegularModel 24 18
+MODULE RigidZoneBands 11 11
+MODULE RigidOffsetDerivative 13 10
+MODULE RigidScoreSupport 10 10
+MODULE RigidDistinctSites 6 6
+MODULE RigidTranslatedCells 6 4
+MODULE RigidFaceAction 13 13
+MODULE RigidLocalCentroids 13 12
+MODULE RigidOptimalScale 12 10
+MODULE RigidOffsetGrid 20 15
+MODULE RigidSpareDirection 14 11
+MODULE RigidGridLimit 10 8
+MODULE RigidIntegratedChange 10 9
+MODULE RigidIntegralTruncation 3 3
+MODULE RigidSpareTests 9 9
+MODULE RigidSpanDimension 3 3
+MODULE RigidLocalClassification 4 4
+MODULE RigidOptimalClassification 10 10
+MODULE RigidNearCompactness 1 1
+MODULE RigidCompactCoordinates 4 3
+MODULE RigidUniformStability 14 12
+MODULE RigidTwoSiteEscape 7 6
+MODULE RigidDimensionGrowth 3 3
+MODULE RigidPairwiseOptima 8 7
+MODULE RigidIndependentMaximum 5 5
+MODULE RigidGaussianQuantization 9 9
+MODULE FivePop 23 21
+MODULE FiveGain 37 31
+MODULE FiveProc 22 20
+MODULE FiveChoose 3 2
+MODULE FiveNearest 21 16
+MODULE FiveLocal 29 26
+MODULE FiveMehler 16 15
+MODULE FiveHerm 40 28
+MODULE FivePower 40 35
+MODULE FiveLink 13 11
+MODULE FiveBow 18 17
+MODULE FiveCrown 21 16
+MODULE FiveCovar 18 13
+MODULE FiveMarked 18 16
+MODULE AccessPath 46 37
+MODULE AccessSize 32 23
+MODULE AccessNet 4 4
+MODULE AccessMesh 12 10
+MODULE FiveAsk 136 100
+MODULE FiveOracle 69 42
+MODULE FiveSway 26 22
+MODULE FiveSteer 21 17
+MODULE FiveWin 41 34
+MODULE AccessGood 29 20
+MODULE AccessEvent 13 13
+MODULE FiveHerd 13 7
+MODULE FiveList 42 31
+MODULE FiveCrowd 17 14
+MODULE FiveTails 6 6
+MODULE FiveCore 11 9
+MODULE FiveTrail 19 11
+MODULE FiveOdds 31 31
+MODULE FiveSolid 18 15
+MODULE FiveIdeal 54 38
+MODULE FivePerfect 8 8
+MODULE FiveClay 31 20
+MODULE FiveScout 78 48
+MODULE FivePair 24 18
+MODULE FiveDrill 31 26
+MODULE FiveStage 4 4
+MODULE FiveFair 6 5
+MODULE FiveProducts 4 4
+MODULE FiveCourse 17 13
+MODULE FiveRealize 25 17
+MODULE FiveReplay 9 9
+MODULE FiveAttain 10 10
+MODULE FiveSeeds 26 22
+MODULE FiveProbe 20 20
+MODULE FiveClose 23 16
+MODULE FiveStrict 5 5
+MODULE FiveMinim 8 8
+MODULE FiveVary 26 13
+MODULE FiveStart 15 14
+MODULE FiveTangent 13 10
+MODULE FiveTouch 37 35
+MODULE FiveMixed 10 10
+MODULE FiveTwist 31 29
+MODULE FiveSpare 31 30
+MODULE FiveInfer 7 7
+MODULE FiveLinear 24 23
+MODULE FiveHermite 33 26
+MODULE FiveStein 24 23
+MODULE FiveLag 26 22
+MODULE FiveShort 7 6
+MODULE FiveBounds 18 18
+MODULE FiveLift 43 38
+MODULE FiveWords 46 27
+MODULE FiveRace 24 17
+MODULE FiveMix 47 31
+MODULE FiveTour 6 6
+MODULE FivePsi 73 48
+MODULE FiveTally 69 49
+MODULE FiveTypes 58 58
+MODULE FiveDigits 60 57
+MODULE FiveConst 17 17
+MODULE FiveRoom 6 6
+MODULE FiveFirst 5 5
+MODULE FiveMills 55 50
+MODULE FiveLarge 48 48
+MODULE FiveFew 26 25
+MODULE FiveBlock 39 35
+MODULE FiveReached 28 21
+MODULE FiveColumns 18 15
+MODULE FiveOrth 54 43
+MODULE FiveArcs 22 20
+MODULE FiveCone 56 50
+MODULE FiveQuad 19 16
+MODULE FiveHexa 8 7
+MODULE FiveTwin 41 35
+MODULE FiveBent 18 18
+MODULE FiveTrio 40 32
+MODULE FiveRegion 21 21
+MODULE FiveQuartet 20 20
+MODULE FiveHead 19 14
+MODULE FiveFrames 35 27
+MODULE FiveModel 4 4
+MODULE FiveSpell 8 7
+PASS 652 modules, 14819 entries, 10802 theorem entries, axioms #[propext, Classical.choice, Quot.sound]
